@@ -20,10 +20,23 @@
   let activeCategory = "all";
   let lastFocused = null;
 
-  const categoryOrder = ["Film", "Book", "App", "Knowledge System", "Video", "Game"];
+  const categoryOrder = ["Personal", "Film", "Book", "App", "Knowledge System", "Video", "Game"];
   const profile = {
     id: "will-wang",
     title: "Will Wang",
+    category: "Personal",
+    type: "Personal",
+    year: "1994–2063",
+    one_liner: "Will Wang likes turning questions into things.",
+    description: "He studied at USC and worked as a software engineer at Amazon. He now works independently across software, films, books, and experiments in everyday life.",
+    i18n: {
+      zh: {
+        type: "智人",
+        drawer_title: "王之象",
+        one_liner: "如何把时间的沙粒变成岁月的琉璃？",
+        description: "他曾在南加州大学就读，也曾在 Amazon 担任软件工程师。如今他独立创作，作品包括软件、电影、书和关于日常生活的实验。"
+      }
+    },
     cover: "/assets/works/will-wang.webp",
     cover_position: "50% 40%",
     links: {
@@ -42,18 +55,16 @@
       featuredTitle: "Recently building",
       surprise: "Surprise me",
       discovered: "Discovered",
-      profileBio: "I studied at USC and worked as a software engineer at Amazon. These days I build independently, across software, films, books, and experiments in everyday life.",
       filtersAria: "Filter works",
       gridAria: "Selected works",
       closeAria: "Close details",
-      profileLabel: "Profile",
-      profileDescription: "I like turning questions into things.",
       loading: "Loading…",
       empty: "No works yet.",
       error: "Could not load works.",
       open: "Open",
       all: "All",
       categories: {
+        Personal: "Personal",
         Film: "Film",
         Book: "Book",
         App: "App",
@@ -79,18 +90,16 @@
       featuredTitle: "最近在造",
       surprise: "随便逛逛",
       discovered: "发现作品",
-      profileBio: "在南加州大学读过书，在 Amazon 做过软件工程师。现在独立创作，把好奇的问题变成软件、电影、书和日常生活中的实验。",
       filtersAria: "筛选作品",
       gridAria: "作品列表",
       closeAria: "关闭详情",
-      profileLabel: "简介",
-      profileDescription: "我喜欢把问题做成东西。",
       loading: "加载中…",
       empty: "这里还没有作品。",
       error: "作品加载失败。",
       open: "打开",
       all: "全部",
       categories: {
+        Personal: "人",
         Film: "影像",
         Book: "书",
         App: "应用",
@@ -132,7 +141,6 @@
 
   function localizedWork(item) {
     const localized = item.i18n && item.i18n[locale] ? item.i18n[locale] : {};
-    if (item === profile) return { ...profile, one_liner: copy[locale].profileDescription };
     return { ...item, ...localized, links: item.links };
   }
 
@@ -159,11 +167,12 @@
       return [profile, ...featuredWorks, ...works.filter(item => !featuredIds.includes(item.id))];
     }
     if (activeCategory === "featured") return featuredWorks;
-    return works.filter(item => item.category === activeCategory);
+    return [profile, ...works].filter(item => item.category === activeCategory);
   }
 
   function renderFilters() {
-    const categories = categoryOrder.filter(category => works.some(item => item.category === category));
+    const availableCategories = new Set([profile.category, ...works.map(item => item.category)]);
+    const categories = categoryOrder.filter(category => availableCategories.has(category));
     const options = [
       { id: "all", label: `${copy[locale].all} (${works.length + 1})` },
       ...(featuredWorks.length ? [{ id: "featured", label: copy[locale].featuredTitle }] : []),
@@ -292,30 +301,11 @@
 
     return `
       ${eyebrow ? `<div class="drawer-eyebrow">${eyebrow}</div>` : ""}
-      <h2 id="drawer-title" class="drawer-title">${escapeHtml(view.title)}</h2>
+      <h2 id="drawer-title" class="drawer-title">${escapeHtml(view.drawer_title || view.title)}</h2>
       ${view.one_liner ? `<p class="drawer-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
       ${view.description ? `<p class="drawer-description">${escapeHtml(view.description)}</p>` : ""}
       ${tags}
       ${links ? `<div class="drawer-links">${links}</div>` : ""}
-    `;
-  }
-
-  function profileMarkup() {
-    const links = Object.entries(profile.links)
-      .map(([label, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`)
-      .join("");
-
-    return `
-      <div class="profile-heading">
-        <img class="profile-avatar" src="${escapeHtml(profile.cover)}" alt="">
-        <div>
-          <div class="drawer-eyebrow">${escapeHtml(copy[locale].profileLabel)}</div>
-          <h2 id="drawer-title" class="drawer-title">${escapeHtml(profile.title)}</h2>
-        </div>
-      </div>
-      <p class="drawer-one-liner">${escapeHtml(copy[locale].profileDescription)}</p>
-      <p class="drawer-description">${escapeHtml(copy[locale].profileBio)}</p>
-      <div class="drawer-links profile-links">${links}</div>
     `;
   }
 
@@ -337,7 +327,7 @@
   function openDrawer(item, updateUrl = false) {
     if (!item) return;
     if (item === profile) {
-      openDrawerMarkup(profileMarkup(), updateUrl, "#about");
+      openDrawerMarkup(drawerMarkup(item), updateUrl, "#about");
       return;
     }
     seen.add(item.id);

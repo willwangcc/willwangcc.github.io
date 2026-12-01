@@ -212,26 +212,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 650;
 }
 
-.profile-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.profile-heading .drawer-eyebrow { margin-bottom: 7px; }
-.profile-heading .drawer-title { font-size: clamp(28px, 3.5vw, 40px); }
-
-.profile-avatar {
-  width: 76px;
-  height: 76px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #ececea;
-}
-
-.profile-links { margin-top: 36px; }
-
 .drawer-one-liner {
   margin: 18px 0 0;
   max-width: 28ch;
