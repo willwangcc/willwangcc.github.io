@@ -10,6 +10,8 @@
   const surpriseStatus = document.getElementById("surprise-status");
   const featuredIds = ["room-mind", "a4-life", "word-history"];
   const seen = new Set();
+  let lastDiscovered = null;
+  let motionObserver = null;
   const illustrations = {"room-mind":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#20393e\"/><circle cx=\"309\" cy=\"58\" r=\"22\" fill=\"#e8d5a1\" opacity=\".8\"/><path d=\"M35 144Q42 200 200 259Q358 200 365 144Z\" fill=\"#4e6253\"/><ellipse cx=\"200\" cy=\"142\" rx=\"165\" ry=\"70\" fill=\"#9db88a\"/><path d=\"M93 143Q177 85 286 146Q239 207 133 164Z\" fill=\"none\" stroke=\"#e0e5c9\" stroke-width=\"4\" stroke-dasharray=\"5 8\"/><g class=\"island-walker walker-one\" fill=\"#f4dfb3\"><circle cx=\"119\" cy=\"130\" r=\"7\"/><rect x=\"115\" y=\"139\" width=\"8\" height=\"17\" rx=\"4\"/></g><g class=\"island-walker walker-two\" fill=\"#e1b2a2\"><circle cx=\"270\" cy=\"133\" r=\"7\"/><rect x=\"266\" y=\"142\" width=\"8\" height=\"17\" rx=\"4\"/></g><g fill=\"#d9e6ef\"><circle cx=\"198\" cy=\"108\" r=\"6\"/><rect x=\"194\" y=\"116\" width=\"8\" height=\"16\" rx=\"4\"/></g><g fill=\"#efd9e7\"><circle cx=\"206\" cy=\"179\" r=\"6\"/><rect x=\"202\" y=\"187\" width=\"8\" height=\"16\" rx=\"4\"/></g><path class=\"island-signal\" d=\"M146 123Q195 92 244 123\" fill=\"none\" stroke=\"#f9f1dc\" stroke-width=\"2\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/></svg>","a4-life":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#e9ede1\"/><rect x=\"117\" y=\"25\" width=\"166\" height=\"250\" rx=\"3\" fill=\"#fbfaf2\" stroke=\"#a6b19e\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#dce0d2\" stroke-width=\"1\"><path d=\"M133 60H267M133 90H267M133 120H267M133 150H267M133 180H267M133 210H267M133 240H267\"/></g><g stroke=\"#54755d\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path class=\"map-route\" pathLength=\"1\" d=\"M199 148L153 92L233 66L249 126L199 148L155 207L222 240L248 189L199 148M153 92L142 150L155 207M249 126L248 189\"/></g><g fill=\"#54755d\"><circle cx=\"199\" cy=\"148\" r=\"5\"/><circle cx=\"153\" cy=\"92\" r=\"4\"/><circle cx=\"233\" cy=\"66\" r=\"4\"/><circle cx=\"249\" cy=\"126\" r=\"4\"/><circle cx=\"155\" cy=\"207\" r=\"4\"/><circle cx=\"222\" cy=\"240\" r=\"4\"/><circle cx=\"248\" cy=\"189\" r=\"4\"/><circle cx=\"142\" cy=\"150\" r=\"4\"/></g></svg>","word-history":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#202421\"/><g class=\"word-growth\" stroke=\"#e8e3cc\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path pathLength=\"1\" d=\"M200 220V77M200 150Q145 164 113 112Q173 91 200 150M200 118Q247 126 284 71Q220 62 200 118M200 78Q158 61 166 26Q203 38 200 78M200 197L163 231L126 253M200 197L233 228L273 255M200 218L200 267M163 231L157 265M233 228L243 263\"/></g><g fill=\"#9db89a\"><circle cx=\"200\" cy=\"150\" r=\"6\"/><circle cx=\"200\" cy=\"118\" r=\"5\"/><circle cx=\"200\" cy=\"78\" r=\"4\"/></g><path d=\"M112 273H288\" stroke=\"#626b5e\" stroke-width=\"1\"/></svg>"};
   const pageTitle = document.getElementById("page-title");
   const languageToggle = document.getElementById("language-toggle");
@@ -32,7 +34,8 @@
     links: {
       LinkedIn: "https://www.linkedin.com/in/zhixiangwang/",
       Bilibili: "https://space.bilibili.com/8464298",
-      YouTube: "https://www.youtube.com/@GrittyGuide"
+      YouTube: "https://www.youtube.com/@GrittyGuide",
+      GitHub: "https://github.com/willwangcc"
     }
   };
 
@@ -296,18 +299,30 @@
   }
 
   function renderFeatured() {
+    if (motionObserver) motionObserver.disconnect();
     featuredGrid.replaceChildren();
-    featuredIds.map(id => works.find(item => item.id === id)).filter(Boolean)
-      .forEach(item => featuredGrid.appendChild(makeCard(item, true)));
+    const animateOnEntry = window.matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)").matches;
+    if (animateOnEntry && "IntersectionObserver" in window) {
+      motionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("play-motion");
+          motionObserver.unobserve(entry.target);
+        }
+      }), { threshold: 0.55 });
+    } else { motionObserver = null; }
+    featuredIds.map(id => works.find(item => item.id === id)).filter(Boolean).forEach(item => {
+      const card = makeCard(item, true);
+      featuredGrid.appendChild(card);
+      if (motionObserver) motionObserver.observe(card);
+    });
   }
 
   function surprise() {
     if (!works.length) return;
     let available = works.filter(item => !seen.has(item.id));
     if (!available.length) {
-      const previous = location.hash;
       seen.clear();
-      available = works.filter(item => previous !== "#work=" + encodeURIComponent(item.id));
+      available = works.filter(item => item.id !== lastDiscovered);
       if (!available.length) available = works;
     }
     const item = available[Math.floor(Math.random() * available.length)];
@@ -378,6 +393,7 @@
   function openDrawer(item, updateUrl = false) {
     if (!item) return;
     seen.add(item.id);
+    lastDiscovered = item.id;
     openDrawerMarkup(drawerMarkup(item), updateUrl, `#work=${encodeURIComponent(item.id)}`);
   }
 
@@ -433,6 +449,7 @@
   profileTrigger.addEventListener("click", () => openProfile(true));
   languageOptions.forEach((button) => button.addEventListener("click", () => setLocale(button.dataset.locale)));
   window.addEventListener("popstate", syncFromUrl);
+  window.addEventListener("hashchange", syncFromUrl);
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeDrawer(true);
     if (event.key === "Tab" && drawer.classList.contains("is-open")) {
