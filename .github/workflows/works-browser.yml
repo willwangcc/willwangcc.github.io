@@ -7,6 +7,8 @@ on:
       - 'assets/works/**'
       - '_includes/site-nav.html'
       - 'tests/works_browser.py'
+      - 'Gemfile'
+      - 'Gemfile.lock'
       - '.github/workflows/works-browser.yml'
 permissions:
   contents: read
@@ -19,10 +21,9 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-      - name: Install GitHub Pages Jekyll
-        run: gem install github-pages --no-document
+          bundler-cache: true
       - name: Build site
-        run: jekyll build --destination /tmp/works-site
+        run: bundle exec jekyll build --destination /tmp/works-site
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

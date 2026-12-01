@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+
+# Match the GitHub Pages browser checks, even when Homebrew's default Ruby differs.
+if [[ "$(ruby -e 'print RUBY_VERSION' 2>/dev/null || true)" != 3.3.* ]]; then
+  for ruby_bin in /opt/homebrew/opt/ruby@3.3/bin /usr/local/opt/ruby@3.3/bin; do
+    if [[ -x "$ruby_bin/ruby" ]]; then
+      export PATH="$ruby_bin:$PATH"
+      break
+    fi
+  done
+fi
+if [[ "$(ruby -e 'print RUBY_VERSION' 2>/dev/null || true)" != 3.3.* ]]; then
+  echo "Ruby 3.3 is required. On macOS, install it with brew install ruby@3.3." >&2
+  exit 1
+fi
+
+# Ruby Sass reads theme files using the process locale.
+export LC_ALL=en_US.UTF-8
+export BUNDLE_PATH="$PWD/.bundle/gems"
+export BUNDLE_FROZEN=true
+bundle check || bundle install
+
+url='http://localhost:4000/works/?lang=zh'
+if [[ "${DEV_OPEN:-1}" == 1 ]] && command -v open >/dev/null; then
+  server_pid=$$
+  (
+    for ((attempt=0; attempt<60; attempt++)); do
+      kill -0 "$server_pid" 2>/dev/null || exit 0
+      if curl -fsS --max-time 1 "$url" >/dev/null 2>&1; then
+        open "$url"
+        exit
+      fi
+      sleep 1
+    done
+  ) &
+fi
+
+exec bundle exec jekyll serve --host 127.0.0.1 --port 4000 --livereload
