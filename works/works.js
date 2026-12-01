@@ -1,14 +1,14 @@
 (() => {
   const DATA_URL = "/data/works.v1.json";
   const grid = document.getElementById("works-grid");
-  const count = document.getElementById("works-count");
   const filters = document.getElementById("works-filters");
-  const profileTrigger = document.getElementById("profile-trigger");
-  const worksIntro = document.getElementById("works-intro");
-  const pageTitle = document.getElementById("page-title");
-  const languageToggle = document.getElementById("language-toggle");
-  const languageOptions = [...document.querySelectorAll(".language-option")];
-  const navLinks = [...document.querySelectorAll("[data-nav-label]")];
+  const surpriseButton = document.getElementById("surprise-button");
+  const surpriseStatus = document.getElementById("surprise-status");
+  const featuredIds = ["room-mind", "a4-life", "word-history"];
+  const seen = new Set();
+  let lastDiscovered = null;
+  let motionObserver = null;
+  const illustrations = {"room-mind":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#20393e\"/><circle cx=\"309\" cy=\"58\" r=\"22\" fill=\"#e8d5a1\" opacity=\".8\"/><path d=\"M35 144Q42 200 200 259Q358 200 365 144Z\" fill=\"#4e6253\"/><ellipse cx=\"200\" cy=\"142\" rx=\"165\" ry=\"70\" fill=\"#9db88a\"/><path d=\"M93 143Q177 85 286 146Q239 207 133 164Z\" fill=\"none\" stroke=\"#e0e5c9\" stroke-width=\"4\" stroke-dasharray=\"5 8\"/><g class=\"island-walker walker-one\" fill=\"#f4dfb3\"><circle cx=\"119\" cy=\"130\" r=\"7\"/><rect x=\"115\" y=\"139\" width=\"8\" height=\"17\" rx=\"4\"/></g><g class=\"island-walker walker-two\" fill=\"#e1b2a2\"><circle cx=\"270\" cy=\"133\" r=\"7\"/><rect x=\"266\" y=\"142\" width=\"8\" height=\"17\" rx=\"4\"/></g><g fill=\"#d9e6ef\"><circle cx=\"198\" cy=\"108\" r=\"6\"/><rect x=\"194\" y=\"116\" width=\"8\" height=\"16\" rx=\"4\"/></g><g fill=\"#efd9e7\"><circle cx=\"206\" cy=\"179\" r=\"6\"/><rect x=\"202\" y=\"187\" width=\"8\" height=\"16\" rx=\"4\"/></g><path class=\"island-signal\" d=\"M146 123Q195 92 244 123\" fill=\"none\" stroke=\"#f9f1dc\" stroke-width=\"2\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/></svg>","a4-life":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#e9ede1\"/><rect x=\"117\" y=\"25\" width=\"166\" height=\"250\" rx=\"3\" fill=\"#fbfaf2\" stroke=\"#a6b19e\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#dce0d2\" stroke-width=\"1\"><path d=\"M133 60H267M133 90H267M133 120H267M133 150H267M133 180H267M133 210H267M133 240H267\"/></g><g stroke=\"#54755d\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path class=\"map-route\" pathLength=\"1\" d=\"M199 148L153 92L233 66L249 126L199 148L155 207L222 240L248 189L199 148M153 92L142 150L155 207M249 126L248 189\"/></g><g fill=\"#54755d\"><circle cx=\"199\" cy=\"148\" r=\"5\"/><circle cx=\"153\" cy=\"92\" r=\"4\"/><circle cx=\"233\" cy=\"66\" r=\"4\"/><circle cx=\"249\" cy=\"126\" r=\"4\"/><circle cx=\"155\" cy=\"207\" r=\"4\"/><circle cx=\"222\" cy=\"240\" r=\"4\"/><circle cx=\"248\" cy=\"189\" r=\"4\"/><circle cx=\"142\" cy=\"150\" r=\"4\"/></g></svg>","word-history":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#202421\"/><g class=\"word-growth\" stroke=\"#e8e3cc\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path pathLength=\"1\" d=\"M200 220V77M200 150Q145 164 113 112Q173 91 200 150M200 118Q247 126 284 71Q220 62 200 118M200 78Q158 61 166 26Q203 38 200 78M200 197L163 231L126 253M200 197L233 228L273 255M200 218L200 267M163 231L157 265M233 228L243 263\"/></g><g fill=\"#9db89a\"><circle cx=\"200\" cy=\"150\" r=\"6\"/><circle cx=\"200\" cy=\"118\" r=\"5\"/><circle cx=\"200\" cy=\"78\" r=\"4\"/></g><path d=\"M112 273H288\" stroke=\"#626b5e\" stroke-width=\"1\"/></svg>"};
   const drawer = document.getElementById("work-drawer");
   const drawerContent = document.getElementById("drawer-content");
   const closeButton = document.getElementById("drawer-close");
@@ -16,34 +16,38 @@
   const metaDescription = document.querySelector('meta[name="description"]');
 
   let works = [];
+  let featuredWorks = [];
   let activeCategory = "all";
   let lastFocused = null;
 
   const categoryOrder = ["Film", "Book", "App", "Knowledge System", "Video", "Game"];
   const profile = {
-    name: "Will Wang",
-    avatar: "https://i.imgur.com/OJjTJOt.jpg",
+    id: "will-wang",
+    title: "Will Wang",
+    cover: "/assets/works/will-wang.webp",
+    cover_position: "50% 40%",
     links: {
       LinkedIn: "https://www.linkedin.com/in/zhixiangwang/",
       Bilibili: "https://space.bilibili.com/8464298",
-      YouTube: "https://www.youtube.com/@GrittyGuide"
+      YouTube: "https://www.youtube.com/@GrittyGuide",
+      GitHub: "https://github.com/willwangcc"
     }
   };
 
   const copy = {
     en: {
       documentTitle: "Works — Will Wang",
-      metaDescription: "Selected works by Will Wang.",
-      pageTitle: "Works",
-      nav: { home: "Home", works: "Works", about: "About" },
-      intro: " — In the age of AI, one question matters: what remains constant enough to navigate everything that changes?",
-      languageLabel: "Language",
-      profileAria: "Open Will's profile",
-      filtersAria: "Filter works by type",
+      metaDescription: "Questions turned into software, films, books, and experiments in living.",
+      galleryTitle: "Works",
+      featuredTitle: "Recently building",
+      surprise: "Surprise me",
+      discovered: "Discovered",
+      profileBio: "I studied at USC and worked as a software engineer at Amazon. These days I build independently, across software, films, books, and experiments in everyday life.",
+      filtersAria: "Filter works",
       gridAria: "Selected works",
       closeAria: "Close details",
       profileLabel: "Profile",
-      profileDescription: "A builder exploring the interface between human thought and AI.",
+      profileDescription: "I like turning questions into things.",
       loading: "Loading…",
       empty: "No works yet.",
       error: "Could not load works.",
@@ -70,17 +74,17 @@
     },
     zh: {
       documentTitle: "作品 — Will Wang",
-      metaDescription: "Will Wang 的作品。",
-      pageTitle: "作品",
-      nav: { home: "主页", works: "作品", about: "关于" },
-      intro: " —— 尤其是在AI大变革时代，回答一个问题：如何以不变应万变？",
-      languageLabel: "语言",
-      profileAria: "查看 Will 的简介",
-      filtersAria: "按类型筛选作品",
+      metaDescription: "Will Wang 的软件、电影、书与生活实验。",
+      galleryTitle: "作品",
+      featuredTitle: "最近在造",
+      surprise: "随便逛逛",
+      discovered: "发现作品",
+      profileBio: "在南加州大学读过书，在 Amazon 做过软件工程师。现在独立创作，把好奇的问题变成软件、电影、书和日常生活中的实验。",
+      filtersAria: "筛选作品",
       gridAria: "作品列表",
       closeAria: "关闭详情",
       profileLabel: "简介",
-      profileDescription: "一个造东西的人，探索人类思维与 AI 的界面。",
+      profileDescription: "我喜欢把问题做成东西。",
       loading: "加载中…",
       empty: "这里还没有作品。",
       error: "作品加载失败。",
@@ -113,7 +117,7 @@
     try { return localStorage.getItem("works-locale"); } catch (_) { return null; }
   })();
   const browserLocale = navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
-  let locale = supportedLocales.has(queryLocale)
+  const locale = supportedLocales.has(queryLocale)
     ? queryLocale
     : supportedLocales.has(storedLocale)
       ? storedLocale
@@ -128,6 +132,7 @@
 
   function localizedWork(item) {
     const localized = item.i18n && item.i18n[locale] ? item.i18n[locale] : {};
+    if (item === profile) return { ...profile, one_liner: copy[locale].profileDescription };
     return { ...item, ...localized, links: item.links };
   }
 
@@ -137,63 +142,31 @@
     return key.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase());
   }
 
-  function setIntroText(text) {
-    const textNode = [...worksIntro.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
-    if (textNode) textNode.nodeValue = text;
-  }
-
   function applyStaticCopy() {
     const t = copy[locale];
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
     document.title = t.documentTitle;
     if (metaDescription) metaDescription.setAttribute("content", t.metaDescription);
-    pageTitle.textContent = t.pageTitle;
-    navLinks.forEach((link) => {
-      const label = t.nav[link.dataset.navLabel];
-      if (label) link.textContent = label;
-    });
-    setIntroText(t.intro);
-    languageToggle.setAttribute("aria-label", t.languageLabel);
-    profileTrigger.setAttribute("aria-label", t.profileAria);
+    document.getElementById("gallery-title").textContent = t.galleryTitle;
+    document.getElementById("surprise-label").textContent = t.surprise;
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
-
-    languageOptions.forEach((button) => {
-      const isActive = button.dataset.locale === locale;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-  }
-
-  function persistLocale(nextLocale) {
-    try { localStorage.setItem("works-locale", nextLocale); } catch (_) {}
-    const url = new URL(location.href);
-    url.searchParams.set("lang", nextLocale);
-    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
-  }
-
-  function setLocale(nextLocale, persist = true) {
-    if (!supportedLocales.has(nextLocale) || nextLocale === locale) return;
-    locale = nextLocale;
-    if (persist) persistLocale(nextLocale);
-    applyStaticCopy();
-    renderFilters();
-    renderGrid(visibleWorks());
-    syncFromUrl();
   }
 
   function visibleWorks() {
-    return activeCategory === "all"
-      ? works
-      : works.filter(item => item.category === activeCategory);
+    if (activeCategory === "all") {
+      return [profile, ...featuredWorks, ...works.filter(item => !featuredIds.includes(item.id))];
+    }
+    if (activeCategory === "featured") return featuredWorks;
+    return works.filter(item => item.category === activeCategory);
   }
 
   function renderFilters() {
-    filters.innerHTML = "";
     const categories = categoryOrder.filter(category => works.some(item => item.category === category));
     const options = [
-      { id: "all", label: `${copy[locale].all} (${works.length})` },
+      { id: "all", label: `${copy[locale].all} (${works.length + 1})` },
+      ...(featuredWorks.length ? [{ id: "featured", label: copy[locale].featuredTitle }] : []),
       ...categories.map(category => ({ id: category, label: copy[locale].categories[category] || category }))
     ];
 
@@ -202,55 +175,104 @@
       button.type = "button";
       button.className = "works-filter";
       button.textContent = label;
+      button.setAttribute("aria-controls", grid.id);
       button.setAttribute("aria-pressed", String(activeCategory === id));
-      if (activeCategory === id) button.classList.add("is-active");
       button.addEventListener("click", () => {
         if (activeCategory === id) return;
+        filters.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-pressed", "true");
         activeCategory = id;
-        renderFilters();
         renderGrid(visibleWorks());
       });
       filters.appendChild(button);
     });
   }
 
-  function renderGrid(items) {
-    grid.innerHTML = "";
-    count.textContent = String(items.length);
+  function makeCard(item) {
+    const view = localizedWork(item);
+    const featured = featuredIds.includes(item.id);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "work-card" + (featured ? " featured-card" : "");
+    card.dataset.workId = item.id;
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", [copy[locale].open, view.title, view.one_liner].filter(Boolean).join(" · "));
+    const art = document.createElement("span");
+    art.className = "work-art";
+    art.style.setProperty("--cover-ratio", item.aspect_ratio || "4 / 3");
+    if (featured && illustrations[item.id]) {
+      art.innerHTML = illustrations[item.id];
+    } else {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (["cover", "contain"].includes(item.cover_fit)) img.style.objectFit = item.cover_fit;
+      if (item.cover_position) img.style.objectPosition = item.cover_position;
+      const fallback = document.createElement("span");
+      fallback.className = "work-card-fallback";
+      fallback.textContent = view.title;
+      img.addEventListener("error", () => card.classList.add("is-fallback"), { once: true });
+      if (!item.cover) card.classList.add("is-fallback");
+      else img.src = item.cover;
+      art.append(img, fallback);
+    }
+    const details = document.createElement("span");
+    details.className = "work-details";
+    const title = document.createElement("span");
+    title.className = "work-name";
+    title.textContent = view.title;
+    const question = document.createElement("span");
+    question.className = "work-question";
+    question.textContent = view.one_liner || "";
+    const arrow = document.createElement("span");
+    arrow.className = "work-arrow";
+    arrow.setAttribute("aria-hidden","true");
+    arrow.textContent = "↗";
+    details.append(title, question, arrow);
+    card.append(art, details);
+    card.addEventListener("click", () => openDrawer(item, true));
+    return card;
+  }
 
+  function renderGrid(items) {
+    motionObserver?.disconnect();
+    grid.replaceChildren();
     if (!items.length) {
       grid.innerHTML = `<p class="works-state">${escapeHtml(copy[locale].empty)}</p>`;
       return;
     }
 
-    items.forEach((item) => {
-      const view = localizedWork(item);
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "work-card";
-      card.dataset.workId = item.id;
-      card.setAttribute("aria-label", `${copy[locale].open} ${view.title}`);
-      card.style.aspectRatio = item.aspect_ratio || "4 / 3";
+    const animateOnEntry = window.matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)").matches;
+    motionObserver = animateOnEntry && "IntersectionObserver" in window
+      ? new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("play-motion");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.55 })
+      : null;
 
-      const img = document.createElement("img");
-      img.src = item.cover || "";
-      img.alt = view.cover_alt || view.title || "Work cover";
-      img.loading = "lazy";
-      img.decoding = "async";
-      if (["cover", "contain"].includes(item.cover_fit)) img.style.objectFit = item.cover_fit;
-      if (item.cover_position) img.style.objectPosition = item.cover_position;
-
-      const fallback = document.createElement("span");
-      fallback.className = "work-card-fallback";
-      fallback.textContent = view.title;
-
-      img.addEventListener("error", () => card.classList.add("is-fallback"), { once: true });
-      if (!item.cover) card.classList.add("is-fallback");
-
-      card.append(img, fallback);
-      card.addEventListener("click", () => openDrawer(item, true));
+    for (const item of items) {
+      const card = makeCard(item);
       grid.appendChild(card);
-    });
+      if (card.classList.contains("featured-card")) motionObserver?.observe(card);
+    }
+  }
+
+  function surprise() {
+    if (!works.length) return;
+    let available = works.filter(item => !seen.has(item.id));
+    if (!available.length) {
+      seen.clear();
+      available = works.filter(item => item.id !== lastDiscovered);
+      if (!available.length) available = works;
+    }
+    const item = available[Math.floor(Math.random() * available.length)];
+    surpriseStatus.textContent = copy[locale].discovered + ": " + localizedWork(item).title;
+    openDrawer(item, true);
   }
 
   function drawerMarkup(item) {
@@ -285,23 +307,25 @@
 
     return `
       <div class="profile-heading">
-        <img class="profile-avatar" src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.name)}">
+        <img class="profile-avatar" src="${escapeHtml(profile.cover)}" alt="">
         <div>
           <div class="drawer-eyebrow">${escapeHtml(copy[locale].profileLabel)}</div>
-          <h2 id="drawer-title" class="drawer-title">${escapeHtml(profile.name)}</h2>
+          <h2 id="drawer-title" class="drawer-title">${escapeHtml(profile.title)}</h2>
         </div>
       </div>
       <p class="drawer-one-liner">${escapeHtml(copy[locale].profileDescription)}</p>
+      <p class="drawer-description">${escapeHtml(copy[locale].profileBio)}</p>
       <div class="drawer-links profile-links">${links}</div>
     `;
   }
 
   function openDrawerMarkup(markup, updateUrl, hash) {
-    lastFocused = document.activeElement;
+    if (!drawer.classList.contains("is-open")) lastFocused = document.activeElement;
     drawerContent.innerHTML = markup;
     drawer.classList.add("is-open");
+    drawer.inert = false;
     drawer.setAttribute("aria-hidden", "false");
-    profileTrigger.setAttribute("aria-expanded", String(hash === "#about"));
+    document.querySelector(".works-shell").inert = true;
     backdrop.hidden = false;
     requestAnimationFrame(() => backdrop.classList.add("is-open"));
     document.body.classList.add("drawer-open");
@@ -312,19 +336,22 @@
 
   function openDrawer(item, updateUrl = false) {
     if (!item) return;
+    if (item === profile) {
+      openDrawerMarkup(profileMarkup(), updateUrl, "#about");
+      return;
+    }
+    seen.add(item.id);
+    lastDiscovered = item.id;
     openDrawerMarkup(drawerMarkup(item), updateUrl, `#work=${encodeURIComponent(item.id)}`);
-  }
-
-  function openProfile(updateUrl = false) {
-    openDrawerMarkup(profileMarkup(), updateUrl, "#about");
   }
 
   function closeDrawer(updateUrl = false) {
     if (!drawer.classList.contains("is-open")) return;
 
     drawer.classList.remove("is-open");
+    document.querySelector(".works-shell").inert = false;
+    drawer.inert = true;
     drawer.setAttribute("aria-hidden", "true");
-    profileTrigger.setAttribute("aria-expanded", "false");
     backdrop.classList.remove("is-open");
     document.body.classList.remove("drawer-open");
 
@@ -343,7 +370,7 @@
 
   function syncFromUrl() {
     if (location.hash === "#about") {
-      openProfile(false);
+      openDrawer(profile);
       return;
     }
 
@@ -352,18 +379,26 @@
       return;
     }
 
-    const id = decodeURIComponent(location.hash.slice("#work=".length));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice("#work=".length)); } catch (_) { closeDrawer(false); return; }
     const item = works.find(work => work.id === id);
     if (item) openDrawer(item, false);
+    else closeDrawer(false);
   }
 
+  surpriseButton.addEventListener("click", surprise);
   closeButton.addEventListener("click", () => closeDrawer(true));
   backdrop.addEventListener("click", () => closeDrawer(true));
-  profileTrigger.addEventListener("click", () => openProfile(true));
-  languageOptions.forEach((button) => button.addEventListener("click", () => setLocale(button.dataset.locale)));
   window.addEventListener("popstate", syncFromUrl);
+  window.addEventListener("hashchange", syncFromUrl);
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeDrawer(true);
+    if (event.key === "Tab" && drawer.classList.contains("is-open")) {
+      const focusable = [...drawer.querySelectorAll("button:not([disabled]), a[href]")];
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
 
   applyStaticCopy();
@@ -383,13 +418,14 @@
         .filter(item => item && item.id && item.title && item.featured !== false && item.status !== "hidden")
         .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
+      featuredWorks = featuredIds.map(id => works.find(item => item.id === id)).filter(Boolean);
       renderFilters();
       renderGrid(visibleWorks());
+      surpriseButton.disabled = !works.length;
       syncFromUrl();
     })
     .catch((error) => {
       console.error(error);
-      count.textContent = "0";
       grid.innerHTML = `<p class="works-state">${escapeHtml(copy[locale].error)}</p>`;
     });
 })();

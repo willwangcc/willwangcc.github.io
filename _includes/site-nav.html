@@ -1,6 +1,5 @@
 {% comment %}
-  Canonical navigation: one source of truth for blog pages and /works/.
-  Use language="en" on the standalone Works page; JavaScript can relabel it.
+  Canonical navigation for blog pages.
 {% endcomment %}
 <nav class="site-nav" aria-label="{% if include.language == 'en' %}Main navigation{% else %}主导航{% endif %}">
   <a href="/" data-nav-label="home"{% if page.url == '/' %} aria-current="page"{% endif %}>{% if include.language == 'en' %}Home{% else %}主页{% endif %}</a>
