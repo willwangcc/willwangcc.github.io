@@ -1,0 +1,45 @@
+name: Works browser checks
+on:
+  pull_request:
+    paths:
+      - 'works/**'
+      - 'data/works.v1.json'
+      - 'assets/works/**'
+      - '_includes/site-nav.html'
+      - 'tests/works_browser.py'
+      - '.github/workflows/works-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install GitHub Pages Jekyll
+        run: gem install github-pages --no-document
+      - name: Build site
+        run: jekyll build --destination /tmp/works-site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check script and browser interactions
+        run: |
+          node --check works/works.js
+          python -m http.server 4000 --directory /tmp/works-site >/tmp/works-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4000/works/ >/dev/null && break; sleep 1; done
+          python tests/works_browser.py
+      - name: Upload screenshots (not a deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: works-preview
+          path: /tmp/works-preview
+          if-no-files-found: ignore
