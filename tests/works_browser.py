@@ -27,10 +27,26 @@ with sync_playwright() as p:
     profile_art.evaluate("(image) => image.decode()")
     assert all(page.locator("#works-grid .work-question").all_text_contents())
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#works-grid [data-living-art] svg")).to_have_count(9)
+    expect(page.locator("#works-grid [data-work-id='will-wang'] img")).to_have_count(1)
+    assert page.locator("#works-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
+    assert page.locator("#works-grid .work-card").evaluate_all("cards => cards.every(c => c.getBoundingClientRect().bottom <= innerHeight)")
+    assert page.locator("#works-grid [data-living-art] svg").evaluate_all("svgs => svgs.every(s => s.getAttribute('aria-hidden') === 'true')")
+    assert page.locator("#works-grid .work-card").evaluate_all("cards => cards.every(c => c.getAttribute('aria-label') && c.getAttribute('aria-haspopup') === 'dialog')")
+    page.locator("[data-work-id='room-mind']").hover()
+    assert page.locator("[data-work-id='room-mind']").evaluate("el => el.getAnimations({subtree:true}).length") == 0
+    page.mouse.move(0, 0)
     for card in page.locator("#works-grid .work-card").all():
         card.scroll_into_view_if_needed()
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path=str(OUT / "desktop-en.png"), full_page=True)
+    page.screenshot(path=str(OUT / "desktop-en.png"), full_page=True, animations="disabled")
+    # Stable visual repeatability plus geometry assertions (no approved golden image yet).
+    assert page.screenshot(animations="disabled") == page.screenshot(animations="disabled")
+    page.set_viewport_size({"width":1280,"height":720})
+    assert page.locator("#works-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
+    assert page.locator("#works-grid .work-card").evaluate_all("cards => cards.every(c => c.getBoundingClientRect().bottom <= innerHeight)")
+    page.screenshot(path=str(OUT / "desktop-1280.png"), animations="disabled")
+    page.set_viewport_size({"width":1440,"height":1000})
     page.locator("#works-grid [data-work-id='room-mind']").click()
     expect(page.locator("#drawer-title")).to_have_text("Room Mind")
     assert urlparse(page.url).fragment == "work=room-mind"
@@ -97,6 +113,44 @@ with sync_playwright() as p:
     expect(page.locator("#work-drawer")).to_have_attribute("aria-hidden", "true")
     assert not errors, errors
     desktop.close()
+    motion = browser.new_context(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
+    animated = motion.new_page()
+    animated.goto(BASE + "/works/?lang=en")
+    expect(animated.locator("#works-grid [data-living-art]")).to_have_count(9)
+    targets = {
+        "room-mind": ".island-left", "a4-life": ".map-ink", "word-history": ".word-plant path",
+        "good-things": ".opportunity-card", "sense-commons": ".concept-nw",
+        "funeral-2063": ".ticket-stub", "tree-of-life": ".tree-branches path",
+        "physical-base": ".base-home", "not-today": ".battle-fps"
+    }
+    for work, selector in targets.items():
+        card = animated.locator(f"[data-work-id='{work}']")
+        card.hover()
+        animated.wait_for_function("([work,sel]) => document.querySelector('[data-work-id='+work+']').querySelector(sel).getAnimations().some(a => a.playState === 'running')", arg=[work,selector])
+        if work == "physical-base":
+            card.locator(selector).evaluate("el => el.getAnimations().forEach(a => {a.pause(); a.currentTime = a.effect.getTiming().duration})")
+            animated.screenshot(path=str(OUT / "hover-cosmic-base.png"), animations="allow")
+        animated.mouse.move(0,0)
+    # Explicit keyboard activation and semantic motion (without mouse).
+    animated.reload()
+    expect(animated.locator("#works-grid [data-living-art]")).to_have_count(9)
+    animated.keyboard.press("Tab")
+    animated.locator("[data-work-id='room-mind']").focus()
+    assert animated.locator("[data-work-id='room-mind']").evaluate("el => el.matches(':focus-visible')")
+    animated.keyboard.press("Enter")
+    expect(animated.locator("#drawer-title")).to_have_text("Room Mind")
+    animated.keyboard.press("Escape")
+    motion.close()
+    # Force the artwork registry to be unavailable: original covers must still render.
+    fallback = browser.new_context(viewport={"width":1280,"height":720})
+    fallback.route("**/works/living-art.js*", lambda route: route.abort())
+    fb = fallback.new_page()
+    fb.goto(BASE + "/works/?lang=en")
+    expect(fb.locator("#works-grid .work-card")).to_have_count(10)
+    expect(fb.locator("#works-grid [data-living-art]")).to_have_count(0)
+    expect(fb.locator("[data-work-id='room-mind'] img")).to_have_attribute("src","/assets/works/room-mind.svg")
+    expect(fb.locator("[data-work-id='funeral-2063'] img")).to_have_attribute("src","/assets/works/funeral-2063.webp")
+    fallback.close()
     mobile = browser.new_context(**p.devices["iPhone 13"], reduced_motion="no-preference")
     phone = mobile.new_page()
     phone_errors = []
@@ -108,6 +162,9 @@ with sync_playwright() as p:
     expect(phone.locator("[data-work-id='will-wang'] .work-question")).to_have_text("如何把时间的沙粒变成岁月的琉璃？")
     expect(phone.get_by_role("button", name="最近在造", exact=True)).to_be_visible()
     assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert phone.locator("#works-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+    expect(phone.locator("#works-grid [data-living-art] svg")).to_have_count(9)
+    assert phone.locator("#works-grid .work-card").evaluate_all("cards => cards.every(c => c.getBoundingClientRect().width >= 44 && c.getBoundingClientRect().height >= 44)")
     phone.locator("#works-grid [data-work-id='a4-life']").scroll_into_view_if_needed()
     expect(phone.locator("#works-grid [data-work-id='a4-life']")).to_have_class("work-card featured-card play-motion")
     phone.evaluate("window.scrollTo(0,0)")
@@ -120,4 +177,4 @@ with sync_playwright() as p:
     assert not phone_errors, phone_errors
     mobile.close()
     browser.close()
-print("Works regression passed: desktop, mobile, unified gallery, nine-work surprise cycle, filters, bilingual deep links, focus and screenshots.")
+print("Living Deck regression passed: 5/2 columns, nine SVGs and animations, reduced motion, image fallback, keyboard, visual stability, bilingual deep links and surprise cycle.")
