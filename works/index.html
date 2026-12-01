@@ -8,8 +8,8 @@ permalink: /works/
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Works — Will Wang</title>
-  <meta name="description" content="Selected works by Will Wang.">
-  <link rel="canonical" href="https://willwangcc.github.io/works/">
+  <meta name="description" content="Questions turned into software, films, books, and experiments in living.">
+  <link rel="canonical" href="https://willwang.one/works/">
   <link rel="stylesheet" href="/works/works.css">
   <script src="/works/works.js" defer></script>
 </head>
@@ -33,7 +33,25 @@ permalink: /works/
       </div>
     </header>
 
-    <p id="works-intro" class="works-intro"><button id="profile-trigger" class="profile-trigger" type="button" aria-controls="work-drawer" aria-expanded="false" aria-label="Open Will's profile">Will <span aria-hidden="true">→</span></button> — In the age of AI, one question matters: what remains constant enough to navigate everything that changes?</p>
+    <section class="playground-intro" aria-labelledby="hero-title">
+      <p id="hero-kicker" class="hero-kicker">HELLO, STRANGER.</p>
+      <h2 id="hero-title">I like turning questions into things.</h2>
+      <p id="works-intro" class="works-intro">Sometimes software. Sometimes films. Sometimes books. Sometimes experiments in how to live.</p>
+      <p id="hero-credentials" class="hero-credentials">USC · ex-Amazon · Independent builder</p>
+      <div class="hero-actions">
+        <button id="profile-trigger" class="profile-trigger" type="button" aria-controls="work-drawer" aria-expanded="false" aria-label="Open Will's profile">Meet me ↗</button>
+        <a href="https://github.com/willwangcc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+    <section class="featured-section" aria-labelledby="featured-title">
+      <div class="section-heading"><h2 id="featured-title">Recently building</h2><span id="featured-kicker">WORK IN PROGRESS</span></div>
+      <div id="featured-grid" class="featured-grid"></div>
+    </section>
+    <div class="section-heading archive-heading">
+      <h2 id="archive-title">Explore all works</h2>
+      <button id="surprise-button" class="surprise-button" type="button" disabled>⚄ <span id="surprise-label">Surprise me</span></button>
+    </div>
+    <p id="surprise-status" class="visually-hidden" role="status"></p>
 
     <nav id="works-filters" class="works-filters" aria-label="Filter works by type"></nav>
 
@@ -44,7 +62,7 @@ permalink: /works/
 
   <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
 
-  <aside id="work-drawer" class="work-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+  <aside id="work-drawer" class="work-drawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <button id="drawer-close" class="drawer-close" type="button" aria-label="Close details">×</button>
     <div id="drawer-content" class="drawer-content"></div>
   </aside>
