@@ -440,3 +440,62 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .works-topbar { margin-bottom: 30px; }
   .works-topbar .site-nav { gap: 18px; }
 }
+
+/* Personal Playground — quiet gallery, expressive artwork. */
+.playground-intro { padding: clamp(20px,5vw,68px) 0 clamp(32px,6vw,80px); max-width: 850px; }
+.hero-kicker, .section-heading > span { color: #646a60; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+.hero-kicker { margin: 0 0 16px; }
+.playground-intro h2 { font-size: clamp(36px,6.2vw,76px); font-weight: 650; line-height: 1.04; letter-spacing: -.055em; margin: 0 0 20px; text-wrap: balance; }
+.playground-intro .works-intro { font-size: clamp(16px,2vw,21px); line-height: 1.65; max-width: 58ch; margin-bottom: 15px; }
+.hero-credentials { font-size: 13px; color: #595e55; margin: 0 0 22px; line-height: 1.6; }
+.hero-actions { display: flex; gap: 20px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+.hero-actions a { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 16px; }
+.section-heading h2 { font-size: 19px; letter-spacing: -.035em; margin: 0; font-weight: 620; }
+.featured-section { margin-bottom: clamp(40px,7vw,86px); }
+.featured-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: stretch; }
+.work-card { background: var(--panel); font: inherit; border: 1px solid var(--line); height: 100%; transition: box-shadow 180ms ease, transform 180ms ease; }
+.work-card::after { display: none; }
+.work-card:hover { box-shadow: 0 8px 24px rgba(25,35,24,.08); }
+.work-art { position: relative; display: block; overflow: hidden; width: 100%; background: #ececea; }
+.work-art svg { display: block; width: 100%; height: 100%; }
+.work-details { position: relative; display: block; padding: 15px 34px 18px 15px; min-height: 100px; }
+.work-name, .work-question { display: block; }
+.work-name { font-size: 16px; font-weight: 650; color: var(--ink); line-height: 1.35; letter-spacing: -.02em; }
+.work-question { margin-top: 5px; font-size: 13px; color: #555c53; line-height: 1.5; }
+.work-arrow { position: absolute; right: 15px; top: 16px; color: #596652; font-size: 16px; }
+.works-grid { gap: 14px; align-items: stretch; }
+.archive-heading { border-top: 1px solid var(--line); padding-top: 24px; align-items: center; }
+.surprise-button { display: inline-flex; align-items: center; gap: 6px; background: #e9eee3; border: 1px solid #d8e0d1; color: #30452f; border-radius: 999px; font: inherit; font-size: 13px; padding: 9px 13px; cursor: pointer; }
+.surprise-button:hover { background: #dce8d5; }
+.surprise-button:disabled { opacity: .5; cursor: default; }
+.surprise-button:focus-visible, .hero-actions a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.featured-card .work-art { background: #e9ede1; }
+.featured-card:hover .walker-one, .featured-card:focus-visible .walker-one { animation: walk-one 1.3s ease-in-out both; }
+.featured-card:hover .walker-two, .featured-card:focus-visible .walker-two { animation: walk-two 1.3s ease-in-out both; }
+.featured-card:hover .island-signal, .featured-card:focus-visible .island-signal { animation: signal 1.3s ease-in-out both; }
+.featured-card:hover .map-route, .featured-card:focus-visible .map-route { animation: redraw 1.5s ease-out both; }
+.featured-card:hover .word-growth path, .featured-card:focus-visible .word-growth path { animation: redraw 1.6s ease-out both; }
+@keyframes walk-one { from {transform:translate(0,0)} to {transform:translate(31px,-10px)} }
+@keyframes walk-two { from {transform:translate(0,0)} to {transform:translate(-30px,-12px)} }
+@keyframes signal { 0%,35% {opacity:0} 100% {opacity:1} }
+@keyframes redraw { from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0} }
+@media (max-width: 900px) { .featured-grid { gap: 10px; } }
+@media (max-width: 620px) {
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-card .work-art { aspect-ratio: 16 / 10 !important; }
+  .featured-card .work-art svg { object-fit: cover; }
+  .playground-intro h2 { letter-spacing: -.045em; }
+  .work-details { min-height: auto; }
+  .section-heading > span { font-size: 10px; }
+}
+@media (hover: none) {
+  .featured-card:active .walker-one { animation: walk-one 1.3s ease-in-out both; }
+  .featured-card:active .walker-two { animation: walk-two 1.3s ease-in-out both; }
+  .featured-card:active .map-route, .featured-card:active .word-growth path { animation: redraw 1.5s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-card *, .featured-card:active * { animation: none !important; transition: none !important; }
+  .work-card:hover img, .work-card:focus-visible img { transform: none; }
+}
