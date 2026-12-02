@@ -294,6 +294,7 @@
   }
 
   function closeCard(user = false) {
+    if (stage.dataset.state === "closed" || stage.dataset.state === "closing") return;
     if (user && (location.hash.startsWith("#work=") || location.hash === "#about")) {
       if (history.state?.immersion) history.back();
       else history.replaceState(null,"",location.pathname+location.search);
