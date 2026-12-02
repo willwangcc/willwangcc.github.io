@@ -7,8 +7,8 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
-  function render(item, view, { featured, openLabel, onOpen }) {
-    const card = element("button", "work-card" + (featured ? " featured-card" : ""));
+  function render(item, view, { openLabel, onOpen }) {
+    const card = element("button", "work-card");
     card.type = "button";
     card.dataset.workId = item.id;
     const seed = [...item.id].reduce((n,c)=>n+c.charCodeAt(0),0);
