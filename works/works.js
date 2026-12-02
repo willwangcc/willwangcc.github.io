@@ -9,16 +9,13 @@
   let lastDiscovered = null;
   let motionObserver = null;
   const playedOnEntry = new Set();
-  const drawer = document.getElementById("work-drawer");
-  const drawerContent = document.getElementById("drawer-content");
-  const closeButton = document.getElementById("drawer-close");
-  const backdrop = document.getElementById("drawer-backdrop");
+  const stage = document.getElementById("card-stage");
+  const closeButton = document.getElementById("card-close");
   const metaDescription = document.querySelector('meta[name="description"]');
 
   let works = [];
   let featuredWorks = [];
   let activeCategory = "all";
-  let lastFocused = null;
 
   const categoryOrder = ["Personal", "Film", "Book", "App", "Knowledge System", "Video", "Game"];
   const profile = {
@@ -57,7 +54,7 @@
       discovered: "Discovered",
       filtersAria: "Filter works",
       gridAria: "Selected works",
-      closeAria: "Close details",
+      closeAria: "Back to deck",
       loading: "Loading…",
       empty: "No works yet.",
       error: "Could not load works.",
@@ -92,7 +89,7 @@
       discovered: "发现作品",
       filtersAria: "筛选作品",
       gridAria: "作品列表",
-      closeAria: "关闭详情",
+      closeAria: "返回牌桌",
       loading: "加载中…",
       empty: "这里还没有作品。",
       error: "作品加载失败。",
@@ -160,6 +157,8 @@
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
+    document.getElementById("return-label").textContent = t.closeAria;
+    window.WorksSound.sync();
   }
 
   function visibleWorks() {
@@ -201,7 +200,7 @@
     return window.LivingCard.render(item, localizedWork(item), {
       featured: featuredIds.includes(item.id),
       openLabel: copy[locale].open,
-      onOpen: () => openDrawer(item, true)
+      onOpen: () => openCard(item, true)
     });
   }
 
@@ -243,13 +242,13 @@
     }
     const item = available[Math.floor(Math.random() * available.length)];
     surpriseStatus.textContent = copy[locale].discovered + ": " + localizedWork(item).title;
-    openDrawer(item, true);
+    openCard(item, true);
   }
 
-  function drawerMarkup(item) {
+  function cardMarkup(item) {
     const view = localizedWork(item);
     const tags = Array.isArray(view.tags) && view.tags.length
-      ? `<div class="drawer-tags">${view.tags.map(tag => `<span class="drawer-tag">${escapeHtml(tag)}</span>`).join("")}</div>`
+      ? `<div class="detail-tags">${view.tags.map(tag => `<span class="detail-tag">${escapeHtml(tag)}</span>`).join("")}</div>`
       : "";
 
     const links = item.links && typeof item.links === "object"
@@ -262,91 +261,73 @@
     const eyebrow = [view.year, view.type].filter(Boolean).map(escapeHtml).join(" · ");
 
     return `
-      ${eyebrow ? `<div class="drawer-eyebrow">${eyebrow}</div>` : ""}
-      <h2 id="drawer-title" class="drawer-title">${escapeHtml(view.drawer_title || view.title)}</h2>
-      ${view.one_liner ? `<p class="drawer-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
-      ${view.description ? `<p class="drawer-description">${escapeHtml(view.description)}</p>` : ""}
+      ${eyebrow ? `<div class="detail-eyebrow">${eyebrow}</div>` : ""}
+      <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
+      ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
+      ${view.description ? `<p class="detail-description">${escapeHtml(view.description)}</p>` : ""}
       ${tags}
-      ${links ? `<div class="drawer-links">${links}</div>` : ""}
+      ${links ? `<div class="detail-links">${links}</div>` : ""}
     `;
   }
 
-  function openDrawerMarkup(markup, updateUrl, hash) {
-    if (!drawer.classList.contains("is-open")) lastFocused = document.activeElement;
-    drawerContent.innerHTML = markup;
-    drawer.classList.add("is-open");
-    drawer.inert = false;
-    drawer.setAttribute("aria-hidden", "false");
-    document.querySelector(".works-shell").inert = true;
-    backdrop.hidden = false;
-    requestAnimationFrame(() => backdrop.classList.add("is-open"));
-    document.body.classList.add("drawer-open");
-
-    if (updateUrl && location.hash !== hash) history.pushState({ drawer: hash }, "", hash);
-    closeButton.focus({ preventScroll: true });
+  function renderDetail(item) {
+    const fragment = document.createDocumentFragment();
+    const cover = makeCard(item);
+    const art = cover.querySelector(".work-art");
+    art.classList.add("detail-art");
+    if (cover.classList.contains("is-fallback")) art.classList.add("is-fallback");
+    art.querySelector("img")?.addEventListener("error",()=>art.classList.add("is-fallback"),{once:true});
+    if (art.querySelector("img")) art.querySelector("img").loading = "eager";
+    const content = document.createElement("div");
+    content.className = "detail-content";
+    content.innerHTML = cardMarkup(item);
+    fragment.append(art,content);
+    return fragment;
   }
 
-  function openDrawer(item, updateUrl = false) {
+  function openCard(item, user = false) {
     if (!item) return;
-    if (item === profile) {
-      openDrawerMarkup(drawerMarkup(item), updateUrl, "#about");
-      return;
-    }
-    seen.add(item.id);
-    lastDiscovered = item.id;
-    openDrawerMarkup(drawerMarkup(item), updateUrl, `#work=${encodeURIComponent(item.id)}`);
+    const hash = item === profile ? "#about" : "#work=" + encodeURIComponent(item.id);
+    if (item !== profile) { seen.add(item.id); lastDiscovered = item.id; }
+    if (user && location.hash !== hash) history.pushState({ immersion: true }, "", hash);
+    window.CardImmersion.open({id:item.id,render:()=>renderDetail(item),user});
   }
 
-  function closeDrawer(updateUrl = false) {
-    if (!drawer.classList.contains("is-open")) return;
-
-    drawer.classList.remove("is-open");
-    document.querySelector(".works-shell").inert = false;
-    drawer.inert = true;
-    drawer.setAttribute("aria-hidden", "true");
-    backdrop.classList.remove("is-open");
-    document.body.classList.remove("drawer-open");
-
-    window.setTimeout(() => {
-      if (!drawer.classList.contains("is-open")) backdrop.hidden = true;
-    }, 220);
-
-    if (updateUrl && (location.hash.startsWith("#work=") || location.hash === "#about")) {
-      history.replaceState(null, "", location.pathname + location.search);
+  function closeCard(user = false) {
+    if (user && (location.hash.startsWith("#work=") || location.hash === "#about")) {
+      if (history.state?.immersion) history.back();
+      else history.replaceState(null,"",location.pathname+location.search);
     }
-
-    if (lastFocused && typeof lastFocused.focus === "function") {
-      lastFocused.focus({ preventScroll: true });
-    }
+    window.CardImmersion.close({user});
   }
 
   function syncFromUrl() {
     if (location.hash === "#about") {
-      openDrawer(profile);
+      openCard(profile);
       return;
     }
 
     if (!location.hash.startsWith("#work=")) {
-      closeDrawer(false);
+      closeCard(false);
       return;
     }
 
     let id;
-    try { id = decodeURIComponent(location.hash.slice("#work=".length)); } catch (_) { closeDrawer(false); return; }
+    try { id = decodeURIComponent(location.hash.slice("#work=".length)); } catch (_) { closeCard(false); return; }
     const item = works.find(work => work.id === id);
-    if (item) openDrawer(item, false);
-    else closeDrawer(false);
+    if (item) openCard(item, false);
+    else closeCard(false);
   }
 
   surpriseButton.addEventListener("click", surprise);
-  closeButton.addEventListener("click", () => closeDrawer(true));
-  backdrop.addEventListener("click", () => closeDrawer(true));
+  closeButton.addEventListener("click", () => closeCard(true));
+
   window.addEventListener("popstate", syncFromUrl);
   window.addEventListener("hashchange", syncFromUrl);
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeDrawer(true);
-    if (event.key === "Tab" && drawer.classList.contains("is-open")) {
-      const focusable = [...drawer.querySelectorAll("button:not([disabled]), a[href]")];
+    if (event.key === "Escape") closeCard(true);
+    if (event.key === "Tab" && window.CardImmersion.isOpen()) {
+      const focusable = [...stage.querySelectorAll("button:not([disabled]), a[href]")];
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
