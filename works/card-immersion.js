@@ -62,8 +62,9 @@
     const token = ++sequence;
     clearFlight();
     const wasClosed = state==="closed";
-    if (wasClosed) previousFocus = document.activeElement;
     const node = findSource(id);
+    if (wasClosed) previousFocus = document.activeElement === document.body && user && node ? node : document.activeElement;
+    document.body.classList.remove("immersion-returning");
     const origin = wasClosed && node ? node.getBoundingClientRect() : null;
     const useFlight = user && !reduced() && inView(origin) && typeof detail.animate==="function";
     current = id;
@@ -102,6 +103,7 @@
     clearFlight();
     state = "closing";
     stage.dataset.state = state;
+    document.body.classList.add("immersion-returning");
     const target = source?.getBoundingClientRect();
     stage.scrollTop = 0;
     const origin = detail.getBoundingClientRect();
@@ -117,7 +119,7 @@
       stage.dataset.state = state = "closed";
       detail.replaceChildren();
       delete detail.dataset.workId;
-      document.body.classList.remove("immersion-open");
+      document.body.classList.remove("immersion-open","immersion-returning");
       shell.inert = false;
       shell.removeAttribute("aria-hidden");
       setSource(null);
