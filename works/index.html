@@ -10,10 +10,12 @@ permalink: /works/
   <title>Works — Will Wang</title>
   <meta name="description" content="Questions turned into software, films, books, and experiments in living.">
   <link rel="canonical" href="https://willwang.one/works/">
-  <link rel="stylesheet" href="/works/works.css?v=12">
+  <link rel="stylesheet" href="/works/works.css?v=13">
   <script src="/works/living-art.js?v=2" defer></script>
   <script src="/works/living-card.js?v=2" defer></script>
-  <script src="/works/works.js?v=12" defer></script>
+  <script src="/works/card-sound.js?v=1" defer></script>
+  <script src="/works/card-immersion.js?v=1" defer></script>
+  <script src="/works/works.js?v=13" defer></script>
 </head>
 <body>
   <main class="works-shell">
@@ -21,6 +23,7 @@ permalink: /works/
     <div class="works-toolbar">
       <div id="works-filters" class="works-filters" role="group" aria-label="Filter works"></div>
       <button id="surprise-button" class="surprise-button" type="button" disabled>⚄ <span id="surprise-label">Surprise me</span></button>
+      <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Enable sound"><span aria-hidden="true">♪̸</span></button>
     </div>
     <p id="surprise-status" class="visually-hidden" role="status"></p>
 
@@ -29,12 +32,15 @@ permalink: /works/
     </section>
   </main>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
-
-  <aside id="work-drawer" class="work-drawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <button id="drawer-close" class="drawer-close" type="button" aria-label="Close details">×</button>
-    <div id="drawer-content" class="drawer-content"></div>
-  </aside>
+  <section id="card-stage" class="card-stage" role="dialog" aria-modal="true" aria-labelledby="card-title" aria-hidden="true" data-state="closed" hidden inert>
+    <div class="stage-toolbar">
+      <button id="card-close" class="card-close" type="button"><span aria-hidden="true">←</span> <span id="return-label">Back to deck</span></button>
+      <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Enable sound"><span aria-hidden="true">♪̸</span></button>
+    </div>
+    <div class="stage-layout">
+      <article id="detail-card" class="detail-card"></article>
+    </div>
+  </section>
 
   <noscript>
     <p class="noscript">This page needs JavaScript to load the works manifest.</p>
