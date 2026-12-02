@@ -16,7 +16,9 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(BASE + "/works/?lang=en")
     expect(page.locator("#works-grid .work-card")).to_have_count(10)
-    expect(page.locator("#works-grid .featured-card")).to_have_count(3)
+    expect(page.locator("#works-grid .featured-card")).to_have_count(0)
+    expect(page.locator("#surprise-button, [data-sound-toggle]")).to_have_count(0)
+    expect(page.get_by_role("button", name="Recently building", exact=True)).to_have_count(0)
     expect(page.locator("h1#gallery-title")).to_have_text("Works")
     expect(page.locator("#works-grid .work-card").first).to_have_attribute("data-work-id", "will-wang")
     assert page.locator("#works-grid .work-card").evaluate_all(
@@ -52,8 +54,6 @@ with sync_playwright() as p:
     assert urlparse(page.url).fragment == "work=room-mind"
     expect(page.locator("#card-close")).to_be_focused()
     page.keyboard.press("Tab")
-    expect(page.locator("#card-stage [data-sound-toggle]")).to_be_focused()
-    page.keyboard.press("Tab")
     expect(page.locator("#card-close")).to_be_focused()
     expect(page.locator("#card-stage")).to_have_attribute("data-state","open")
     expect(page.locator("#detail-card svg")).to_have_count(1)
@@ -83,35 +83,11 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Personal", exact=True).click()
     expect(page.locator("#works-grid .work-card")).to_have_count(1)
     expect(profile).to_be_visible()
-    featured = page.get_by_role("button", name="Recently building", exact=True)
-    featured.click()
-    expect(featured).to_have_attribute("aria-pressed", "true")
-    expect(featured).to_be_focused()
-    expect(page.locator("#works-grid .work-card")).to_have_count(3)
-    expect(page.locator("#works-grid .featured-card")).to_have_count(3)
     page.get_by_role("button", name="App", exact=True).click()
     expect(page.locator("#works-grid .work-card")).to_have_count(2)
-    expect(page.locator("#works-grid [data-work-id='room-mind']")).to_have_class("work-card featured-card")
+    expect(page.locator("#works-grid [data-work-id='room-mind']")).to_have_class("work-card")
     page.get_by_role("button", name="All (10)", exact=True).click()
     expect(page.locator("#works-grid .work-card")).to_have_count(10)
-    # Surprise explores all works, regardless of category, without repeats in a cycle.
-    page.reload()
-    expect(page.locator("#surprise-button")).to_be_enabled()
-    seen = set()
-    for _ in range(9):
-        page.locator("#surprise-button").click()
-        current = urlparse(page.url).fragment
-        assert current.startswith("work=") and current not in seen, current
-        seen.add(current)
-        page.keyboard.press("Escape")
-        expect(page.locator("#card-stage")).to_have_attribute("data-state","closed")
-        page.wait_for_function("!location.hash")
-    last = current
-    page.locator("#surprise-button").click()
-    assert urlparse(page.url).fragment != last
-    page.keyboard.press("Escape")
-    expect(page.locator("#card-stage")).to_have_attribute("data-state","closed")
-    page.wait_for_function("!location.hash")
     page.goto(BASE + "/works/?lang=zh#work=a4-life")
     expect(page.locator("#card-title")).to_have_text("A4 Life")
     expect(page.locator(".detail-one-liner")).to_have_text("如何心想事成？")
@@ -211,13 +187,14 @@ with sync_playwright() as p:
     expect(phone.locator("#works-grid .work-card")).to_have_count(10)
     expect(phone.locator("#works-grid .work-card").first).to_have_attribute("data-work-id", "will-wang")
     expect(phone.locator("[data-work-id='will-wang'] .work-question")).to_have_text("如何把时间的沙粒变成岁月的琉璃？")
-    expect(phone.get_by_role("button", name="最近在造", exact=True)).to_be_visible()
+    expect(phone.get_by_role("button", name="最近在造", exact=True)).to_have_count(0)
+    expect(phone.locator("#surprise-button, [data-sound-toggle]")).to_have_count(0)
     assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert phone.locator("#works-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
     expect(phone.locator("#works-grid [data-living-art] svg")).to_have_count(9)
     assert phone.locator("#works-grid .work-card").evaluate_all("cards => cards.every(c => c.getBoundingClientRect().width >= 44 && c.getBoundingClientRect().height >= 44)")
     phone.locator("#works-grid [data-work-id='a4-life']").scroll_into_view_if_needed()
-    expect(phone.locator("#works-grid [data-work-id='a4-life']")).to_have_class("work-card featured-card play-motion")
+    expect(phone.locator("#works-grid [data-work-id='a4-life']")).to_have_class("work-card play-motion")
     phone.evaluate("window.scrollTo(0,0)")
     phone.screenshot(path=str(OUT / "mobile-zh.png"), full_page=True, animations="disabled")
     phone.locator("#works-grid [data-work-id='word-history']").tap()
@@ -245,28 +222,36 @@ with sync_playwright() as p:
     assert ap.evaluate("foleyEvents.length") == 0
     ap.locator("#card-close").click()
     expect(ap.locator("#card-stage")).to_have_attribute("data-state","closed")
-    expect(ap.locator(".works-shell [data-sound-toggle]")).to_have_attribute("aria-pressed","false")
     ap.locator("#works-grid [data-work-id='room-mind']").hover()
     assert ap.evaluate("foleyEvents.length") == 0
-    ap.locator(".works-shell [data-sound-toggle]").click()
-    expect(ap.locator(".works-shell [data-sound-toggle]")).to_have_attribute("aria-pressed","true")
+    ap.locator("#works-grid [data-work-id='room-mind']").click()
+    expect(ap.locator("#card-stage")).to_have_attribute("data-state","open")
+    assert ap.evaluate("foleyEvents.length") == 0
+    ap.goto(BASE + "/works/?lang=en&sound=on")
+    expect(ap.locator("#works-grid .work-card")).to_have_count(10)
     assert ap.evaluate("localStorage.getItem('works-sound-v1')") == "on"
-    ap.evaluate("foleyEvents.length=0")
+    assert ap.evaluate("foleyEvents.length") == 0
     ap.locator("#works-grid [data-work-id='room-mind']").click()
     expect(ap.locator("#card-stage")).to_have_attribute("data-state","open")
     events = ap.evaluate("foleyEvents")
-    assert len(events)==3 and all(e["peak"]>0 and e["duration"]>0 for e in events), events
-    assert abs(events[1]["delay"]-.25)<.05 and abs(events[2]["delay"]-.55)<.05, events
+    assert len(events)==1 and 0<events[0]["peak"]<1, events
+    assert abs(events[0]["duration"]-.285)<.01 and abs(events[0]["delay"]-.15)<.05, events
     ap.evaluate("foleyEvents.length=0")
     ap.locator("#card-close").click()
     expect(ap.locator("#card-stage")).to_have_attribute("data-state","closed")
     ap.wait_for_function("!location.hash")
-    assert ap.evaluate("foleyEvents.length")==2
-    ap.reload()
-    expect(ap.locator(".works-shell [data-sound-toggle]")).to_have_attribute("aria-pressed","true")
+    events = ap.evaluate("foleyEvents")
+    assert len(events)==1 and abs(events[0]["duration"]-.205)<.01, events
+    ap.goto(BASE + "/works/?lang=en")
+    assert ap.evaluate("localStorage.getItem('works-sound-v1')") == "on"
     assert ap.evaluate("foleyEvents.length")==0
-    ap.locator(".works-shell [data-sound-toggle]").click()
-    expect(ap.locator(".works-shell [data-sound-toggle]")).to_have_attribute("aria-pressed","false")
+    ap.emulate_media(reduced_motion="reduce")
+    ap.locator("#works-grid [data-work-id='room-mind']").click()
+    expect(ap.locator("#card-stage")).to_have_attribute("data-state","open")
+    assert ap.evaluate("foleyEvents.length")==0
+    ap.emulate_media(reduced_motion="no-preference")
+    ap.goto(BASE + "/works/?lang=en&sound=off")
+    assert ap.evaluate("localStorage.getItem('works-sound-v1')") == "off"
     ap.locator("#works-grid [data-work-id='room-mind']").click()
     expect(ap.locator("#card-stage")).to_have_attribute("data-state","open")
     assert ap.evaluate("foleyEvents.length")==0
@@ -293,4 +278,4 @@ with sync_playwright() as p:
         raw = Path(vid.path())
         if raw.name != f"{name}-immersion.webm": raw.unlink(missing_ok=True)
     browser.close()
-print("V3 Card Immersion regression passed: V2 deck, reversible flight, deep links, keyboard, touch, reduced motion, fallback, original Web Audio foley and persistent mute; screenshots and videos captured.")
+print("V3.1 Quiet Deck regression passed: V2 deck, reversible flight, deep links, keyboard, touch, reduced motion, fallback, single-swish Web Audio foley, removed controls and persistent mute; screenshots and videos captured.")
