@@ -345,3 +345,8 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 @media (prefers-reduced-motion:reduce) {
   .card-stage,.card-stage .detail-content,.works-shell { animation:none !important; transition:none !important; }
 }
+
+body.immersion-open.immersion-returning .works-shell { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .card-stage[data-state="open"] .detail-art { animation:detail-reveal .14s ease both; }
+}
