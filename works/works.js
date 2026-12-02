@@ -2,23 +2,15 @@
   const DATA_URL = "/data/works.v1.json";
   const grid = document.getElementById("works-grid");
   const filters = document.getElementById("works-filters");
-  const surpriseButton = document.getElementById("surprise-button");
-  const surpriseStatus = document.getElementById("surprise-status");
-  const featuredIds = ["room-mind", "a4-life", "word-history"];
-  const seen = new Set();
-  let lastDiscovered = null;
+  const deckLeadIds = ["room-mind", "a4-life", "word-history"];
   let motionObserver = null;
-  const illustrations = {"room-mind":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#20393e\"/><circle cx=\"309\" cy=\"58\" r=\"22\" fill=\"#e8d5a1\" opacity=\".8\"/><path d=\"M35 144Q42 200 200 259Q358 200 365 144Z\" fill=\"#4e6253\"/><ellipse cx=\"200\" cy=\"142\" rx=\"165\" ry=\"70\" fill=\"#9db88a\"/><path d=\"M93 143Q177 85 286 146Q239 207 133 164Z\" fill=\"none\" stroke=\"#e0e5c9\" stroke-width=\"4\" stroke-dasharray=\"5 8\"/><g class=\"island-walker walker-one\" fill=\"#f4dfb3\"><circle cx=\"119\" cy=\"130\" r=\"7\"/><rect x=\"115\" y=\"139\" width=\"8\" height=\"17\" rx=\"4\"/></g><g class=\"island-walker walker-two\" fill=\"#e1b2a2\"><circle cx=\"270\" cy=\"133\" r=\"7\"/><rect x=\"266\" y=\"142\" width=\"8\" height=\"17\" rx=\"4\"/></g><g fill=\"#d9e6ef\"><circle cx=\"198\" cy=\"108\" r=\"6\"/><rect x=\"194\" y=\"116\" width=\"8\" height=\"16\" rx=\"4\"/></g><g fill=\"#efd9e7\"><circle cx=\"206\" cy=\"179\" r=\"6\"/><rect x=\"202\" y=\"187\" width=\"8\" height=\"16\" rx=\"4\"/></g><path class=\"island-signal\" d=\"M146 123Q195 92 244 123\" fill=\"none\" stroke=\"#f9f1dc\" stroke-width=\"2\" stroke-dasharray=\"3 5\" stroke-linecap=\"round\"/></svg>","a4-life":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#e9ede1\"/><rect x=\"117\" y=\"25\" width=\"166\" height=\"250\" rx=\"3\" fill=\"#fbfaf2\" stroke=\"#a6b19e\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#dce0d2\" stroke-width=\"1\"><path d=\"M133 60H267M133 90H267M133 120H267M133 150H267M133 180H267M133 210H267M133 240H267\"/></g><g stroke=\"#54755d\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path class=\"map-route\" pathLength=\"1\" d=\"M199 148L153 92L233 66L249 126L199 148L155 207L222 240L248 189L199 148M153 92L142 150L155 207M249 126L248 189\"/></g><g fill=\"#54755d\"><circle cx=\"199\" cy=\"148\" r=\"5\"/><circle cx=\"153\" cy=\"92\" r=\"4\"/><circle cx=\"233\" cy=\"66\" r=\"4\"/><circle cx=\"249\" cy=\"126\" r=\"4\"/><circle cx=\"155\" cy=\"207\" r=\"4\"/><circle cx=\"222\" cy=\"240\" r=\"4\"/><circle cx=\"248\" cy=\"189\" r=\"4\"/><circle cx=\"142\" cy=\"150\" r=\"4\"/></g></svg>","word-history":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#202421\"/><g class=\"word-growth\" stroke=\"#e8e3cc\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path pathLength=\"1\" d=\"M200 220V77M200 150Q145 164 113 112Q173 91 200 150M200 118Q247 126 284 71Q220 62 200 118M200 78Q158 61 166 26Q203 38 200 78M200 197L163 231L126 253M200 197L233 228L273 255M200 218L200 267M163 231L157 265M233 228L243 263\"/></g><g fill=\"#9db89a\"><circle cx=\"200\" cy=\"150\" r=\"6\"/><circle cx=\"200\" cy=\"118\" r=\"5\"/><circle cx=\"200\" cy=\"78\" r=\"4\"/></g><path d=\"M112 273H288\" stroke=\"#626b5e\" stroke-width=\"1\"/></svg>"};
-  const drawer = document.getElementById("work-drawer");
-  const drawerContent = document.getElementById("drawer-content");
-  const closeButton = document.getElementById("drawer-close");
-  const backdrop = document.getElementById("drawer-backdrop");
+  const playedOnEntry = new Set();
+  const stage = document.getElementById("card-stage");
+  const closeButton = document.getElementById("card-close");
   const metaDescription = document.querySelector('meta[name="description"]');
 
   let works = [];
-  let featuredWorks = [];
   let activeCategory = "all";
-  let lastFocused = null;
 
   const categoryOrder = ["Personal", "Film", "Book", "App", "Knowledge System", "Video", "Game"];
   const profile = {
@@ -52,12 +44,9 @@
       documentTitle: "Works — Will Wang",
       metaDescription: "Questions turned into software, films, books, and experiments in living.",
       galleryTitle: "Works",
-      featuredTitle: "Recently building",
-      surprise: "Surprise me",
-      discovered: "Discovered",
       filtersAria: "Filter works",
       gridAria: "Selected works",
-      closeAria: "Close details",
+      closeAria: "Back to deck",
       loading: "Loading…",
       empty: "No works yet.",
       error: "Could not load works.",
@@ -87,12 +76,9 @@
       documentTitle: "作品 — Will Wang",
       metaDescription: "Will Wang 的软件、电影、书与生活实验。",
       galleryTitle: "作品",
-      featuredTitle: "最近在造",
-      surprise: "随便逛逛",
-      discovered: "发现作品",
       filtersAria: "筛选作品",
       gridAria: "作品列表",
-      closeAria: "关闭详情",
+      closeAria: "返回牌桌",
       loading: "加载中…",
       empty: "这里还没有作品。",
       error: "作品加载失败。",
@@ -156,17 +142,16 @@
     document.title = t.documentTitle;
     if (metaDescription) metaDescription.setAttribute("content", t.metaDescription);
     document.getElementById("gallery-title").textContent = t.galleryTitle;
-    document.getElementById("surprise-label").textContent = t.surprise;
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
+    document.getElementById("return-label").textContent = t.closeAria;
   }
 
   function visibleWorks() {
     if (activeCategory === "all") {
-      return [profile, ...featuredWorks, ...works.filter(item => !featuredIds.includes(item.id))];
+      return [profile, ...deckLeadIds.map(id => works.find(item => item.id === id)).filter(Boolean), ...works.filter(item => !deckLeadIds.includes(item.id))];
     }
-    if (activeCategory === "featured") return featuredWorks;
     return [profile, ...works].filter(item => item.category === activeCategory);
   }
 
@@ -175,7 +160,6 @@
     const categories = categoryOrder.filter(category => availableCategories.has(category));
     const options = [
       { id: "all", label: `${copy[locale].all} (${works.length + 1})` },
-      ...(featuredWorks.length ? [{ id: "featured", label: copy[locale].featuredTitle }] : []),
       ...categories.map(category => ({ id: category, label: copy[locale].categories[category] || category }))
     ];
 
@@ -198,50 +182,10 @@
   }
 
   function makeCard(item) {
-    const view = localizedWork(item);
-    const featured = featuredIds.includes(item.id);
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "work-card" + (featured ? " featured-card" : "");
-    card.dataset.workId = item.id;
-    card.setAttribute("aria-haspopup", "dialog");
-    card.setAttribute("aria-label", [copy[locale].open, view.title, view.one_liner].filter(Boolean).join(" · "));
-    const art = document.createElement("span");
-    art.className = "work-art";
-    art.style.setProperty("--cover-ratio", item.aspect_ratio || "4 / 3");
-    if (featured && illustrations[item.id]) {
-      art.innerHTML = illustrations[item.id];
-    } else {
-      const img = document.createElement("img");
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      if (["cover", "contain"].includes(item.cover_fit)) img.style.objectFit = item.cover_fit;
-      if (item.cover_position) img.style.objectPosition = item.cover_position;
-      const fallback = document.createElement("span");
-      fallback.className = "work-card-fallback";
-      fallback.textContent = view.title;
-      img.addEventListener("error", () => card.classList.add("is-fallback"), { once: true });
-      if (!item.cover) card.classList.add("is-fallback");
-      else img.src = item.cover;
-      art.append(img, fallback);
-    }
-    const details = document.createElement("span");
-    details.className = "work-details";
-    const title = document.createElement("span");
-    title.className = "work-name";
-    title.textContent = view.title;
-    const question = document.createElement("span");
-    question.className = "work-question";
-    question.textContent = view.one_liner || "";
-    const arrow = document.createElement("span");
-    arrow.className = "work-arrow";
-    arrow.setAttribute("aria-hidden","true");
-    arrow.textContent = "↗";
-    details.append(title, question, arrow);
-    card.append(art, details);
-    card.addEventListener("click", () => openDrawer(item, true));
-    return card;
+    return window.LivingCard.render(item, localizedWork(item), {
+      openLabel: copy[locale].open,
+      onOpen: () => openCard(item, true)
+    });
   }
 
   function renderGrid(items) {
@@ -257,6 +201,7 @@
       ? new IntersectionObserver((entries, observer) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
+              playedOnEntry.add(entry.target.dataset.workId);
               entry.target.classList.add("play-motion");
               observer.unobserve(entry.target);
             }
@@ -267,27 +212,14 @@
     for (const item of items) {
       const card = makeCard(item);
       grid.appendChild(card);
-      if (card.classList.contains("featured-card")) motionObserver?.observe(card);
+      if (card.dataset.livingArt && !playedOnEntry.has(item.id)) motionObserver?.observe(card);
     }
   }
 
-  function surprise() {
-    if (!works.length) return;
-    let available = works.filter(item => !seen.has(item.id));
-    if (!available.length) {
-      seen.clear();
-      available = works.filter(item => item.id !== lastDiscovered);
-      if (!available.length) available = works;
-    }
-    const item = available[Math.floor(Math.random() * available.length)];
-    surpriseStatus.textContent = copy[locale].discovered + ": " + localizedWork(item).title;
-    openDrawer(item, true);
-  }
-
-  function drawerMarkup(item) {
+  function cardMarkup(item) {
     const view = localizedWork(item);
     const tags = Array.isArray(view.tags) && view.tags.length
-      ? `<div class="drawer-tags">${view.tags.map(tag => `<span class="drawer-tag">${escapeHtml(tag)}</span>`).join("")}</div>`
+      ? `<div class="detail-tags">${view.tags.map(tag => `<span class="detail-tag">${escapeHtml(tag)}</span>`).join("")}</div>`
       : "";
 
     const links = item.links && typeof item.links === "object"
@@ -300,91 +232,72 @@
     const eyebrow = [view.year, view.type].filter(Boolean).map(escapeHtml).join(" · ");
 
     return `
-      ${eyebrow ? `<div class="drawer-eyebrow">${eyebrow}</div>` : ""}
-      <h2 id="drawer-title" class="drawer-title">${escapeHtml(view.drawer_title || view.title)}</h2>
-      ${view.one_liner ? `<p class="drawer-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
-      ${view.description ? `<p class="drawer-description">${escapeHtml(view.description)}</p>` : ""}
+      ${eyebrow ? `<div class="detail-eyebrow">${eyebrow}</div>` : ""}
+      <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
+      ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
+      ${view.description ? `<p class="detail-description">${escapeHtml(view.description)}</p>` : ""}
       ${tags}
-      ${links ? `<div class="drawer-links">${links}</div>` : ""}
+      ${links ? `<div class="detail-links">${links}</div>` : ""}
     `;
   }
 
-  function openDrawerMarkup(markup, updateUrl, hash) {
-    if (!drawer.classList.contains("is-open")) lastFocused = document.activeElement;
-    drawerContent.innerHTML = markup;
-    drawer.classList.add("is-open");
-    drawer.inert = false;
-    drawer.setAttribute("aria-hidden", "false");
-    document.querySelector(".works-shell").inert = true;
-    backdrop.hidden = false;
-    requestAnimationFrame(() => backdrop.classList.add("is-open"));
-    document.body.classList.add("drawer-open");
-
-    if (updateUrl && location.hash !== hash) history.pushState({ drawer: hash }, "", hash);
-    closeButton.focus({ preventScroll: true });
+  function renderDetail(item) {
+    const fragment = document.createDocumentFragment();
+    const cover = makeCard(item);
+    const art = cover.querySelector(".work-art");
+    art.classList.add("detail-art");
+    if (cover.classList.contains("is-fallback")) art.classList.add("is-fallback");
+    art.querySelector("img")?.addEventListener("error",()=>art.classList.add("is-fallback"),{once:true});
+    if (art.querySelector("img")) art.querySelector("img").loading = "eager";
+    const content = document.createElement("div");
+    content.className = "detail-content";
+    content.innerHTML = cardMarkup(item);
+    fragment.append(art,content);
+    return fragment;
   }
 
-  function openDrawer(item, updateUrl = false) {
+  function openCard(item, user = false) {
     if (!item) return;
-    if (item === profile) {
-      openDrawerMarkup(drawerMarkup(item), updateUrl, "#about");
-      return;
-    }
-    seen.add(item.id);
-    lastDiscovered = item.id;
-    openDrawerMarkup(drawerMarkup(item), updateUrl, `#work=${encodeURIComponent(item.id)}`);
+    const hash = item === profile ? "#about" : "#work=" + encodeURIComponent(item.id);
+    if (user && location.hash !== hash) history.pushState({ immersion: true }, "", hash);
+    window.CardImmersion.open({id:item.id,render:()=>renderDetail(item),user});
   }
 
-  function closeDrawer(updateUrl = false) {
-    if (!drawer.classList.contains("is-open")) return;
-
-    drawer.classList.remove("is-open");
-    document.querySelector(".works-shell").inert = false;
-    drawer.inert = true;
-    drawer.setAttribute("aria-hidden", "true");
-    backdrop.classList.remove("is-open");
-    document.body.classList.remove("drawer-open");
-
-    window.setTimeout(() => {
-      if (!drawer.classList.contains("is-open")) backdrop.hidden = true;
-    }, 220);
-
-    if (updateUrl && (location.hash.startsWith("#work=") || location.hash === "#about")) {
-      history.replaceState(null, "", location.pathname + location.search);
+  function closeCard(user = false) {
+    if (stage.dataset.state === "closed" || stage.dataset.state === "closing") return;
+    if (user && (location.hash.startsWith("#work=") || location.hash === "#about")) {
+      if (history.state?.immersion) history.back();
+      else history.replaceState(null,"",location.pathname+location.search);
     }
-
-    if (lastFocused && typeof lastFocused.focus === "function") {
-      lastFocused.focus({ preventScroll: true });
-    }
+    window.CardImmersion.close({user});
   }
 
   function syncFromUrl() {
     if (location.hash === "#about") {
-      openDrawer(profile);
+      openCard(profile);
       return;
     }
 
     if (!location.hash.startsWith("#work=")) {
-      closeDrawer(false);
+      closeCard(false);
       return;
     }
 
     let id;
-    try { id = decodeURIComponent(location.hash.slice("#work=".length)); } catch (_) { closeDrawer(false); return; }
+    try { id = decodeURIComponent(location.hash.slice("#work=".length)); } catch (_) { closeCard(false); return; }
     const item = works.find(work => work.id === id);
-    if (item) openDrawer(item, false);
-    else closeDrawer(false);
+    if (item) openCard(item, false);
+    else closeCard(false);
   }
 
-  surpriseButton.addEventListener("click", surprise);
-  closeButton.addEventListener("click", () => closeDrawer(true));
-  backdrop.addEventListener("click", () => closeDrawer(true));
+  closeButton.addEventListener("click", () => closeCard(true));
+
   window.addEventListener("popstate", syncFromUrl);
   window.addEventListener("hashchange", syncFromUrl);
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeDrawer(true);
-    if (event.key === "Tab" && drawer.classList.contains("is-open")) {
-      const focusable = [...drawer.querySelectorAll("button:not([disabled]), a[href]")];
+    if (event.key === "Escape") closeCard(true);
+    if (event.key === "Tab" && window.CardImmersion.isOpen()) {
+      const focusable = [...stage.querySelectorAll("button:not([disabled]), a[href]")];
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -408,10 +321,8 @@
         .filter(item => item && item.id && item.title && item.featured !== false && item.status !== "hidden")
         .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
-      featuredWorks = featuredIds.map(id => works.find(item => item.id === id)).filter(Boolean);
       renderFilters();
       renderGrid(visibleWorks());
-      surpriseButton.disabled = !works.length;
       syncFromUrl();
     })
     .catch((error) => {

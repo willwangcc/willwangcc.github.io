@@ -10,29 +10,33 @@ permalink: /works/
   <title>Works — Will Wang</title>
   <meta name="description" content="Questions turned into software, films, books, and experiments in living.">
   <link rel="canonical" href="https://willwang.one/works/">
-  <link rel="stylesheet" href="/works/works.css?v=4">
-  <script src="/works/works.js?v=11" defer></script>
+  <link rel="stylesheet" href="/works/works.css?v=14">
+  <script src="/works/living-art.js?v=2" defer></script>
+  <script src="/works/living-card.js?v=3" defer></script>
+  <script src="/works/card-sound.js?v=2" defer></script>
+  <script src="/works/card-immersion.js?v=1" defer></script>
+  <script src="/works/works.js?v=14" defer></script>
 </head>
 <body>
   <main class="works-shell">
     <h1 class="visually-hidden" id="gallery-title">Works</h1>
     <div class="works-toolbar">
       <div id="works-filters" class="works-filters" role="group" aria-label="Filter works"></div>
-      <button id="surprise-button" class="surprise-button" type="button" disabled>⚄ <span id="surprise-label">Surprise me</span></button>
     </div>
-    <p id="surprise-status" class="visually-hidden" role="status"></p>
 
     <section id="works-grid" class="works-grid" aria-label="Selected works">
       <p class="works-state">Loading…</p>
     </section>
   </main>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
-
-  <aside id="work-drawer" class="work-drawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <button id="drawer-close" class="drawer-close" type="button" aria-label="Close details">×</button>
-    <div id="drawer-content" class="drawer-content"></div>
-  </aside>
+  <section id="card-stage" class="card-stage" role="dialog" aria-modal="true" aria-labelledby="card-title" aria-hidden="true" data-state="closed" hidden inert>
+    <div class="stage-toolbar">
+      <button id="card-close" class="card-close" type="button"><span aria-hidden="true">←</span> <span id="return-label">Back to deck</span></button>
+    </div>
+    <div class="stage-layout">
+      <article id="detail-card" class="detail-card"></article>
+    </div>
+  </section>
 
   <noscript>
     <p class="noscript">This page needs JavaScript to load the works manifest.</p>

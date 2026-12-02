@@ -33,11 +33,15 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check script and browser interactions
         run: |
+          node --check works/living-art.js
+          node --check works/living-card.js
+          node --check works/card-sound.js
+          node --check works/card-immersion.js
           node --check works/works.js
           python -m http.server 4000 --directory /tmp/works-site >/tmp/works-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4000/works/ >/dev/null && break; sleep 1; done
           python tests/works_browser.py
-      - name: Upload screenshots (not a deployment)
+      - name: Upload screenshots and recordings (not a deployment)
         if: always()
         uses: actions/upload-artifact@v4
         with:
