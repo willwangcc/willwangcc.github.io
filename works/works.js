@@ -2,11 +2,7 @@
   const DATA_URL = "/data/works.v1.json";
   const grid = document.getElementById("works-grid");
   const filters = document.getElementById("works-filters");
-  const surpriseButton = document.getElementById("surprise-button");
-  const surpriseStatus = document.getElementById("surprise-status");
-  const featuredIds = ["room-mind", "a4-life", "word-history"];
-  const seen = new Set();
-  let lastDiscovered = null;
+  const deckLeadIds = ["room-mind", "a4-life", "word-history"];
   let motionObserver = null;
   const playedOnEntry = new Set();
   const stage = document.getElementById("card-stage");
@@ -14,7 +10,6 @@
   const metaDescription = document.querySelector('meta[name="description"]');
 
   let works = [];
-  let featuredWorks = [];
   let activeCategory = "all";
 
   const categoryOrder = ["Personal", "Film", "Book", "App", "Knowledge System", "Video", "Game"];
@@ -49,9 +44,6 @@
       documentTitle: "Works — Will Wang",
       metaDescription: "Questions turned into software, films, books, and experiments in living.",
       galleryTitle: "Works",
-      featuredTitle: "Recently building",
-      surprise: "Surprise me",
-      discovered: "Discovered",
       filtersAria: "Filter works",
       gridAria: "Selected works",
       closeAria: "Back to deck",
@@ -84,9 +76,6 @@
       documentTitle: "作品 — Will Wang",
       metaDescription: "Will Wang 的软件、电影、书与生活实验。",
       galleryTitle: "作品",
-      featuredTitle: "最近在造",
-      surprise: "随便逛逛",
-      discovered: "发现作品",
       filtersAria: "筛选作品",
       gridAria: "作品列表",
       closeAria: "返回牌桌",
@@ -153,19 +142,16 @@
     document.title = t.documentTitle;
     if (metaDescription) metaDescription.setAttribute("content", t.metaDescription);
     document.getElementById("gallery-title").textContent = t.galleryTitle;
-    document.getElementById("surprise-label").textContent = t.surprise;
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
     document.getElementById("return-label").textContent = t.closeAria;
-    window.WorksSound.sync();
   }
 
   function visibleWorks() {
     if (activeCategory === "all") {
-      return [profile, ...featuredWorks, ...works.filter(item => !featuredIds.includes(item.id))];
+      return [profile, ...deckLeadIds.map(id => works.find(item => item.id === id)).filter(Boolean), ...works.filter(item => !deckLeadIds.includes(item.id))];
     }
-    if (activeCategory === "featured") return featuredWorks;
     return [profile, ...works].filter(item => item.category === activeCategory);
   }
 
@@ -174,7 +160,6 @@
     const categories = categoryOrder.filter(category => availableCategories.has(category));
     const options = [
       { id: "all", label: `${copy[locale].all} (${works.length + 1})` },
-      ...(featuredWorks.length ? [{ id: "featured", label: copy[locale].featuredTitle }] : []),
       ...categories.map(category => ({ id: category, label: copy[locale].categories[category] || category }))
     ];
 
@@ -198,7 +183,6 @@
 
   function makeCard(item) {
     return window.LivingCard.render(item, localizedWork(item), {
-      featured: featuredIds.includes(item.id),
       openLabel: copy[locale].open,
       onOpen: () => openCard(item, true)
     });
@@ -230,19 +214,6 @@
       grid.appendChild(card);
       if (card.dataset.livingArt && !playedOnEntry.has(item.id)) motionObserver?.observe(card);
     }
-  }
-
-  function surprise() {
-    if (!works.length) return;
-    let available = works.filter(item => !seen.has(item.id));
-    if (!available.length) {
-      seen.clear();
-      available = works.filter(item => item.id !== lastDiscovered);
-      if (!available.length) available = works;
-    }
-    const item = available[Math.floor(Math.random() * available.length)];
-    surpriseStatus.textContent = copy[locale].discovered + ": " + localizedWork(item).title;
-    openCard(item, true);
   }
 
   function cardMarkup(item) {
@@ -288,7 +259,6 @@
   function openCard(item, user = false) {
     if (!item) return;
     const hash = item === profile ? "#about" : "#work=" + encodeURIComponent(item.id);
-    if (item !== profile) { seen.add(item.id); lastDiscovered = item.id; }
     if (user && location.hash !== hash) history.pushState({ immersion: true }, "", hash);
     window.CardImmersion.open({id:item.id,render:()=>renderDetail(item),user});
   }
@@ -320,7 +290,6 @@
     else closeCard(false);
   }
 
-  surpriseButton.addEventListener("click", surprise);
   closeButton.addEventListener("click", () => closeCard(true));
 
   window.addEventListener("popstate", syncFromUrl);
@@ -352,10 +321,8 @@
         .filter(item => item && item.id && item.title && item.featured !== false && item.status !== "hidden")
         .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
-      featuredWorks = featuredIds.map(id => works.find(item => item.id === id)).filter(Boolean);
       renderFilters();
       renderGrid(visibleWorks());
-      surpriseButton.disabled = !works.length;
       syncFromUrl();
     })
     .catch((error) => {
