@@ -1,77 +1,71 @@
-/* Original synthesized paper foley; no samples, network calls or autoplay. */
+/* Card foley, not music. No controls, external samples, or autoplay.
+ * New visits are silent. Existing explicit opt-ins are retained.
+ * ?sound=on / ?sound=off explicitly audition or mute, and persist the choice.
+ */
 (() => {
   const key = "works-sound-v1";
-  let enabled = false, ctx, master, serial = 0;
-  try { enabled = localStorage.getItem(key) === "on"; } catch (_) {}
-  const voices = new Set();
-  function sync() {
-    const zh = document.documentElement.lang.startsWith("zh");
-    document.querySelectorAll("[data-sound-toggle]").forEach(button => {
-      button.setAttribute("aria-pressed", String(enabled));
-      button.setAttribute("aria-label", zh ? (enabled ? "关闭音效" : "开启音效") : (enabled ? "Mute sound" : "Enable sound"));
-      button.title = button.getAttribute("aria-label");
-      button.querySelector("span").textContent = enabled ? "♪" : "♪̸";
-    });
-  }
+  const choice = new URLSearchParams(location.search).get("sound");
+  let enabled = false, ctx, master, voice;
+  try {
+    if (choice === "on" || choice === "off") localStorage.setItem(key,choice);
+    enabled = localStorage.getItem(key) === "on";
+  } catch (_) {}
+  if (choice === "on" || choice === "off") enabled = choice === "on";
   function prepare() {
-    if (!enabled) return false;
+    if (!enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return false;
       if (!ctx) {
         ctx = new Audio();
         master = ctx.createGain();
-        master.gain.value = .16;
+        master.gain.value = .22;
         master.connect(ctx.destination);
       }
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx.state === "suspended") ctx.resume().catch(()=>{});
       return true;
     } catch (_) { return false; }
   }
   function cancel() {
-    for (const source of voices) { try { source.stop(); } catch (_) {} }
-    voices.clear();
+    if (voice) { try { voice.stop(); } catch (_) {} voice = null; }
   }
-  function rustle(delay, duration, frequency, gain) {
-    const now = ctx.currentTime + delay;
-    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+  // One continuous paper swish: filtered broadband friction, a tiny edge
+  // flick and soft low-frequency contact; no repeated hiss or tonal chime.
+  function makeFoley(kind) {
+    const rate = ctx.sampleRate;
+    const duration = kind === "open" ? .285 : .205;
+    const buffer = ctx.createBuffer(1,Math.ceil(rate*duration),rate);
     const data = buffer.getChannelData(0);
-    let seed = 7919 + ++serial;
+    let seed = kind === "open" ? 314159 : 271828, fast=0, slow=0, low=0;
+    const env = (t,center,width) => Math.exp(-.5*((t-center)/width)**2);
     for (let i=0;i<data.length;i++) {
-      seed = (Math.imul(seed,1664525)+1013904223)>>>0;
-      data[i] = (seed/4294967296*2-1) * (.55 + .45*Math.sin(i/135));
+      const t=i/rate;
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const noise=seed/4294967296*2-1;
+      const cutoff=kind==="open" ? 850+1900*env(t,.115,.065) : 650+1000*env(t,.07,.045);
+      fast += (1-Math.exp(-2*Math.PI*cutoff/rate))*(noise-fast);
+      slow += (1-Math.exp(-2*Math.PI*220/rate))*(noise-slow);
+      low += (1-Math.exp(-2*Math.PI*125/rate))*(noise-low);
+      const swish=(fast-slow)*env(t,duration*.40,duration*.21)*.48;
+      const edge=(noise-fast)*env(t,duration*.51,.006)*.032;
+      const contact=low*env(t,duration*.78,.017)*.33;
+      const taper=Math.min(1,t/.012,(duration-t)/.025);
+      data[i]=(swish+edge+contact)*Math.max(0,taper);
     }
-    const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), env = ctx.createGain();
-    src.buffer = buffer; filter.type = "bandpass"; filter.frequency.value = frequency; filter.Q.value = .7;
-    env.gain.setValueAtTime(.001, now);
-    env.gain.linearRampToValueAtTime(gain, now + duration*.24);
-    env.gain.exponentialRampToValueAtTime(.001, now+duration);
-    src.connect(filter); filter.connect(env); env.connect(master);
-    voices.add(src);
-    src.onended = () => { voices.delete(src); src.disconnect(); filter.disconnect(); env.disconnect(); };
-    src.start(now); src.stop(now+duration);
+    return buffer;
   }
   function play(kind, reduced=false) {
-    if (!enabled || !ctx || ctx.state === "closed") return;
+    if (!enabled || reduced || !ctx || ctx.state==="closed") return;
     cancel();
     try {
-      if (kind === "open") {
-        rustle(0,.13,1800,.38);
-        if (!reduced) rustle(.25,.21,1100,.32);
-        rustle(reduced ? .08 : .55,.12,460,.21);
-      } else if (kind === "close") {
-        rustle(0,.17,1400,.28);
-        rustle(reduced ? .06 : .38,.11,380,.24);
-      } else rustle(0,.09,900,.16);
+      const source=ctx.createBufferSource();
+      source.buffer=makeFoley(kind);
+      source.connect(master);
+      voice=source;
+      source.onended=()=>{ source.disconnect(); if(voice===source) voice=null; };
+      // Center the main friction transient around the actual half-turn.
+      source.start(ctx.currentTime+(kind==="open"?.15:.10));
     } catch (_) {}
   }
-  document.addEventListener("click",event=>{
-    const button = event.target.closest("[data-sound-toggle]");
-    if (!button) return;
-    enabled = !enabled;
-    try { localStorage.setItem(key,enabled?"on":"off"); } catch (_) {}
-    if (enabled) { if (prepare()) play("toggle"); } else cancel();
-    sync();
-  });
-  window.WorksSound = Object.freeze({sync,prepare,play,cancel});
+  window.WorksSound = Object.freeze({prepare,play,cancel});
 })();
