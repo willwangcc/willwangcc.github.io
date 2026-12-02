@@ -9,7 +9,7 @@
   let state = "closed", current, source, previousFocus, flight, sequence = 0;
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const findSource = id => [...shell.querySelectorAll("[data-work-id]")].find(el => el.dataset.workId === id);
-  const inView = rect => rect && rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+  const inView = rect => rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
   const cssRect = r => ({left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
   const clearFlight = () => { if (flight) { flight.remove(); flight = null; } };
   function stripClone(node) {
@@ -76,12 +76,12 @@
     detail.replaceChildren(render());
     detail.dataset.workId = id;
     document.body.classList.add("immersion-open");
+    close.focus({preventScroll:true});
     shell.inert = true;
     shell.setAttribute("aria-hidden","true");
     setSource(node);
     // Establish layout before measuring. The article remains accessible during the flight.
     const destination = detail.getBoundingClientRect();
-    close.focus({preventScroll:true});
     sound("open",user);
     if (!useFlight) {
       stage.classList.remove("is-flying");
@@ -103,6 +103,7 @@
     state = "closing";
     stage.dataset.state = state;
     const target = source?.getBoundingClientRect();
+    stage.scrollTop = 0;
     const origin = detail.getBoundingClientRect();
     const useFlight = user && !reduced() && inView(target) && inView(origin) && typeof detail.animate==="function";
     sound("close",user);
