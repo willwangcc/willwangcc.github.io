@@ -282,7 +282,7 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 @keyframes stage-out { from {opacity:1} to {opacity:0} }
 .stage-toolbar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:18px clamp(18px,4vw,44px); pointer-events:none; background:linear-gradient(#eeebe3 60%,#eeebe300); }
 .stage-toolbar > button { pointer-events:auto; }
-.card-close { border:1px solid #77694f40; background:#f4ebd8; border-radius:999px; padding:10px 15px; min-height:44px; color:#514738; font:inherit; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px; }
+.card-close { border:1px solid #77694f40; background:#f4ebd8; border-radius:999px; padding:0; width:44px; min-height:44px; color:#514738; font:inherit; font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .card-close:hover { background:#e7dbc2; }
 .stage-layout { min-height:calc(100dvh - 100px); display:grid; justify-items:center; align-items:start; padding:0 18px 40px; }
 .detail-card { width:min(100%,382px); padding:10px; border:1px solid #fff5dd; border-radius:14px; background:#f4ebd8; color:#30291e; box-shadow:0 14px 45px #57472c20,0 2px 6px #57472c15; }
