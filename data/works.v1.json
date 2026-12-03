@@ -59,7 +59,7 @@
       "year": 2026,
       "type": "Product · AI",
       "category": "App",
-      "one_liner": "What if minds could meet on an island?",
+      "one_liner": "Can our minds meet before we do?",
       "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
       "cover": "/assets/works/room-mind.svg",
       "cover_alt": "Room Mind illustration",
@@ -73,7 +73,7 @@
         "en": {
           "title": "Room Mind",
           "type": "Product · AI",
-          "one_liner": "What if minds could meet on an island?",
+          "one_liner": "Can our minds meet before we do?",
           "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
           "cover_alt": "Room Mind illustration",
           "tags": [
@@ -84,7 +84,7 @@
         "zh": {
           "title": "Room Mind",
           "type": "产品 · AI",
-          "one_liner": "如果人的思想可以在一座岛上相遇？",
+          "one_liner": "能不能让思想先于人相遇？",
           "description": "一个关于 AI 时代人与人如何相遇和建立连接的实验。模拟岛屿上的虚构 AI 角色会相遇、交谈。目前正在开发中。",
           "cover_alt": "Room Mind 插画",
           "tags": [
@@ -246,7 +246,7 @@
       "year": 2026,
       "type": "Product · AI",
       "category": "App",
-      "one_liner": "Can good opportunities depend less on luck?",
+      "one_liner": "Should good things be left to chance?",
       "description": "An AI-native opportunity system designed to compress discovery, decision, and action into one low-friction flow.",
       "cover": "/assets/works/good-things.webp",
       "cover_alt": "Good Things opportunity discovery app",
@@ -264,7 +264,7 @@
         "zh": {
           "title": "Good Things",
           "type": "产品 · AI",
-          "one_liner": "好机会，能不能不只靠运气？",
+          "one_liner": "好东西不该靠运气？",
           "description": "一个 AI 原生的机会系统，把发现、判断和行动压缩进一条低摩擦路径，让好机会不再只靠运气。",
           "cover_alt": "Good Things 机会发现应用",
           "tags": [
@@ -276,7 +276,7 @@
         "en": {
           "title": "Good Things",
           "type": "Product · AI",
-          "one_liner": "Can good opportunities depend less on luck?",
+          "one_liner": "Should good things be left to chance?",
           "description": "An AI-native opportunity system designed to compress discovery, decision, and action into one low-friction flow.",
           "cover_alt": "Good Things opportunity discovery app",
           "tags": [
@@ -296,7 +296,7 @@
       "year": 2026,
       "type": "Protocol · Knowledge",
       "category": "Knowledge System",
-      "one_liner": "What if understanding could be reused like code?",
+      "one_liner": "How can finite minds make sense of an infinite world?",
       "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
       "cover": "/assets/works/sense-commons.webp",
       "cover_alt": "Sense Commons world understanding engine",
@@ -313,7 +313,7 @@
         "zh": {
           "title": "Sense Commons",
           "type": "协议 · 知识",
-          "one_liner": "如果理解可以像代码一样被复用？",
+          "one_liner": "有限的头脑，如何理解无限的世界？",
           "description": "一套用于理解世界的协议与系统：把来源物化、生成结构化 artifacts，并让概念能够跨工具、跨情境复用。",
           "cover_alt": "Sense Commons 世界理解引擎",
           "tags": [
@@ -325,7 +325,7 @@
         "en": {
           "title": "Sense Commons",
           "type": "Protocol · Knowledge",
-          "one_liner": "What if understanding could be reused like code?",
+          "one_liner": "How can finite minds make sense of an infinite world?",
           "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
           "cover_alt": "Sense Commons world understanding engine",
           "tags": [
@@ -397,7 +397,7 @@
       "year": 2018,
       "type": "Game · VR · USC",
       "category": "Game",
-      "one_liner": "What if two people played different games in the same battle?",
+      "one_liner": "Same battle, two players, different games?",
       "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
       "cover": "/assets/works/not-today.webp",
       "cover_alt": "Not Today fantasy VR game artwork",
@@ -417,7 +417,7 @@
         "zh": {
           "title": "Not Today",
           "type": "游戏 · VR · USC",
-          "one_liner": "如果同一场战斗，两个人玩的是不同的游戏？",
+          "one_liner": "同一场战斗，两个人玩的是不同游戏？",
           "description": "一个在 USC 完成的团队游戏项目，围绕非对称的双边对抗展开：一名玩家以第一人称进入世界并推进地图，另一名玩家从塔防视角控制战场，随后双方角色可以互换。项目把 FPS、塔防策略、立体 3D 与 VR 组合进一个竞技游戏原型。",
           "cover_alt": "Not Today USC 游戏原型",
           "tags": [
@@ -432,7 +432,7 @@
         "en": {
           "title": "Not Today",
           "type": "Game · VR · USC",
-          "one_liner": "What if two people played different games in the same battle?",
+          "one_liner": "Same battle, two players, different games?",
           "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
           "cover_alt": "Not Today USC game prototype",
           "tags": [
