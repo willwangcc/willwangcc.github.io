@@ -56,6 +56,9 @@ with sync_playwright() as p:
     page.locator("#works-grid [data-work-id='room-mind']").click()
     expect(page.locator("#card-title")).to_have_text("Room Mind")
     assert urlparse(page.url).fragment == "work=room-mind"
+    expect(page.locator("#card-close")).to_have_text("←")
+    expect(page.locator("#card-close")).to_have_attribute("aria-label", "Back to deck")
+    assert page.locator("#card-close").evaluate("el=>el.offsetWidth >= 44 && el.offsetHeight >= 44")
     expect(page.locator("#card-close")).to_be_focused()
     page.keyboard.press("Tab")
     expect(page.locator("#card-close")).to_be_focused()
@@ -207,6 +210,8 @@ with sync_playwright() as p:
     phone.screenshot(path=str(OUT / "mobile-zh.png"), full_page=True, animations="disabled")
     phone.locator("#works-grid [data-work-id='word-history']").tap()
     expect(phone.locator("#card-title")).to_have_text("Word History")
+    expect(phone.locator("#card-close")).to_have_text("←")
+    expect(phone.locator("#card-close")).to_have_attribute("aria-label", "返回牌桌")
     expect(phone.locator("#card-stage")).to_have_attribute("data-state","open")
     assert phone.locator("#detail-card").evaluate("el=>el.getBoundingClientRect().width <= innerWidth")
     phone.screenshot(path=str(OUT / "mobile-immersion.png"), animations="disabled")
