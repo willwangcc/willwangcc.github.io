@@ -20,13 +20,27 @@
     type: "Personal",
     year: "1994–2063",
     one_liner: "Will Wang likes turning questions into things.",
-    description: "He studied at USC and worked as a software engineer at Amazon. He now works independently across software, films, books, and experiments in everyday life.",
+    description: "Soak up the winter sun, feel the summer evening breeze.\nMake more time for walks, in nature and in my mind.",
+    motto: "Open up, be present, do what matters.",
+    tags: ["USC", "Amazon", "Gusto", "Badminton", "Stand-up"],
+    trajectory: [
+      { year: "2016–2023", place: "USA" },
+      { year: "2024", place: "Dali" },
+      { year: "2025", place: "New Zealand" },
+      { year: "2026", place: "Hangzhou" }
+    ],
     i18n: {
       zh: {
         type: "智人",
         drawer_title: "王之象",
         one_liner: "如何把时间的沙粒变成岁月的琉璃？",
-        description: "他曾在南加州大学就读，也曾在 Amazon 担任软件工程师。如今他独立创作，作品包括软件、电影、书和关于日常生活的实验。"
+        description: "在冬日晒暖阳，在夏日吹晚风。\n多一些时间散步，在自然中，在脑海里。",
+        trajectory: [
+          { year: "2016–2023", place: "美国" },
+          { year: "2024", place: "大理" },
+          { year: "2025", place: "新西兰" },
+          { year: "2026", place: "杭州" }
+        ]
       }
     },
     cover: "/assets/works/will-wang.webp",
@@ -228,6 +242,10 @@
           .join("")
       : "";
 
+    const trajectory = item === profile && Array.isArray(view.trajectory)
+      ? `<ol class="profile-trajectory" aria-label="${locale === "zh" ? "生命轨迹" : "Life trajectory"}">${view.trajectory.map(point => `<li><span class="trajectory-place">${escapeHtml(point.place)}</span><span class="trajectory-dot" aria-hidden="true"></span><span class="trajectory-year">${escapeHtml(point.year)}</span></li>`).join("")}</ol>`
+      : "";
+
     const eyebrow = [view.year, view.type].filter(Boolean).map(escapeHtml).join(" · ");
 
     return `
@@ -235,7 +253,9 @@
       <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
       ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
       ${view.description ? `<p class="detail-description">${escapeHtml(view.description)}</p>` : ""}
+      ${item === profile && view.motto ? `<p class="profile-motto">${escapeHtml(view.motto)}</p>` : ""}
       ${tags}
+      ${trajectory}
       ${links ? `<div class="detail-links">${links}</div>` : ""}
     `;
   }
