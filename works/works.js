@@ -145,7 +145,6 @@
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
-    document.getElementById("return-label").textContent = t.closeAria;
   }
 
   function visibleWorks() {
