@@ -297,6 +297,14 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 .detail-description { margin:20px 0 0; padding-top:18px; border-top:1px solid #89745635; font-size:15px; line-height:1.7; color:#514738; white-space:pre-line; overflow-wrap:anywhere; }
 .detail-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
 .detail-tag { padding:4px 8px; border:1px solid #89745645; color:#514738; border-radius:999px; font-size:11px; }
+.profile-motto { margin:12px 0 0; color:#76654e; font-size:13px; font-style:italic; line-height:1.6; }
+.profile-trajectory { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:20px 0 0; padding:16px 0 0; border-top:1px solid #89745635; }
+.profile-trajectory li { position:relative; display:grid; grid-template-rows:32px 12px auto; justify-items:center; align-items:center; text-align:center; min-width:0; }
+.trajectory-place { align-self:end; padding:0 2px 4px; color:#514738; font-size:11px; line-height:1.2; }
+.trajectory-dot { position:relative; display:block; width:7px; height:7px; border:1px solid #9b8154; border-radius:50%; background:#f4ebd8; z-index:1; }
+.profile-trajectory li:not(:last-child)::after { content:""; position:absolute; top:38px; left:50%; width:100%; height:1px; background:#b4a58b; }
+.profile-trajectory li:last-child .trajectory-dot { background:#9b8154; }
+.trajectory-year { color:#76654e; font-size:10px; line-height:1.3; white-space:nowrap; padding-top:4px; }
 .detail-links { border-top:1px solid #89745635; margin-top:19px; padding-top:12px; display:flex; flex-wrap:wrap; gap:10px 16px; }
 .detail-links a { color:#493728; text-decoration:none; font-size:14px; min-height:30px; display:inline-flex; align-items:center; }
 .detail-links a:hover { text-decoration:underline; text-underline-offset:3px; }
