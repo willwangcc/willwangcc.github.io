@@ -177,6 +177,23 @@ with sync_playwright() as p:
     expect(page.locator(".trajectory-place")).to_have_text(["美国", "大理", "新西兰", "杭州"])
     expect(page.locator(".trajectory-year")).to_have_text(["2016–2023", "2024", "2025", "2026"])
     page.screenshot(path=str(OUT / "desktop-profile-zh.png"), full_page=True, animations="disabled")
+    # Tree of Life: localized origin story and paper are inline, not footer actions.
+    for lang, labels, year, ending in [
+        ("zh", ["探索成为一棵树", "万物演化的大一统理论"], "2018 — 至今 · 生命哲学 · 书", "尚未正式出版。"),
+        ("en", ["to explore how to become a tree", "general theory of evolution"], "2018–present · Philosophy of life · Book", "Not yet formally published."),
+    ]:
+        page.goto(BASE + f"/works/?lang={lang}#work=tree-of-life")
+        expect(page.locator("#detail-card .detail-eyebrow")).to_have_text(year)
+        description = page.locator("#detail-card .detail-description")
+        expect(description.locator("a")).to_have_text(labels)
+        for index, href in enumerate(["https://willwang.one/2020/12/3-fall-and-rise", "https://arxiv.org/abs/2402.10393"]):
+            link = description.locator("a").nth(index)
+            expect(link).to_have_attribute("href", href)
+            expect(link).to_have_attribute("rel", "noopener noreferrer")
+            assert link.evaluate("el => getComputedStyle(el).color === getComputedStyle(el.parentElement).color && getComputedStyle(el).textDecorationLine === 'underline'")
+        assert description.inner_text().endswith(ending)
+        expect(page.locator("#detail-card .detail-links a")).to_have_count(1)
+        expect(page.locator("#detail-card .detail-links a")).to_have_attribute("href", "mailto:willwangcc@gmail.com?subject=Tree%20of%20Life")
     page.goto(BASE + "/works/?lang=en#work=%")
     expect(page.locator("#card-stage")).to_have_attribute("aria-hidden", "true")
     page.goto(BASE + "/works/?lang=en#work=not-a-real-work")
