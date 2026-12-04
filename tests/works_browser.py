@@ -144,6 +144,14 @@ with sync_playwright() as p:
     expect(page.locator("html")).to_have_attribute("lang", "en")
     page.goto(BASE + "/works/")
     expect(page.locator("html")).to_have_attribute("lang", "en")
+    # Good Things exposes the public starter repo, not the previous prototype repo.
+    for lang, labels in [("en", ["Live ↗", "Open source ↗"]), ("zh", ["在线 ↗", "开源 ↗"])]:
+        page.goto(BASE + f"/works/?lang={lang}#work=good-things")
+        expect(page.locator("#card-title")).to_have_text("Good Things")
+        links = page.locator("#detail-card .detail-links a")
+        expect(links).to_have_text(labels)
+        expect(links.nth(0)).to_have_attribute("href", "https://goodthings-prototype.vercel.app/")
+        expect(links.nth(1)).to_have_attribute("href", "https://github.com/willwangcc/goodthings-starter")
     # The explanation is a sibling, never part of the flipping article.
     page.goto(BASE + "/works/?lang=zh#work=good-things")
     expect(page.locator(".stage-layout > .opportunity-radar")).to_have_count(1)
