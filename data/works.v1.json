@@ -58,37 +58,43 @@
       "year": 2026,
       "type": "Product · AI",
       "category": "App",
-      "one_liner": "Can our minds meet before we do?",
-      "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
+      "one_liner": "Can minds meet before people do?",
+      "description": "An experiment in the future of social connection. A digital world where AI counterparts could meet, converse, and discover common ground before their human counterparts ever meet.",
       "cover": "/assets/works/room-mind.svg",
       "cover_alt": "Room Mind illustration",
       "aspect_ratio": "4 / 3",
       "tags": [
-        "AI",
-        "Social experiments"
+        "AI Agents",
+        "Social Experiment",
+        "Virtual World"
       ],
-      "links": {},
+      "links": {
+        "live": "https://roommind.net/",
+        "inspiration": "https://xhslink.cn/o/7syWSGvq6fT"
+      },
       "i18n": {
         "en": {
           "title": "Room Mind",
           "type": "Product · AI",
-          "one_liner": "Can our minds meet before we do?",
-          "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
+          "one_liner": "Can minds meet before people do?",
+          "description": "An experiment in the future of social connection. A digital world where AI counterparts could meet, converse, and discover common ground before their human counterparts ever meet.",
           "cover_alt": "Room Mind illustration",
           "tags": [
-            "AI",
-            "Social experiments"
+            "AI Agents",
+            "Social Experiment",
+            "Virtual World"
           ]
         },
         "zh": {
           "title": "Room Mind",
           "type": "产品 · AI",
           "one_liner": "能不能让思想先于人相遇？",
-          "description": "一个关于 AI 时代人与人如何相遇和建立连接的实验。模拟岛屿上的虚构 AI 角色会相遇、交谈。目前正在开发中。",
+          "description": "一个关于未来社交的实验。构建一个数字世界，让人们的 AI 分身先于本人相遇、交谈、发现共鸣，探索人与人建立连接的新方式。",
           "cover_alt": "Room Mind 插画",
           "tags": [
-            "AI",
-            "社交实验"
+            "AI Agent",
+            "社交实验",
+            "虚拟世界"
           ]
         }
       },
@@ -192,18 +198,18 @@
     {
       "id": "tree-of-life",
       "title": "生命之树 · Tree of Life",
-      "year": 2026,
-      "type": "Spiritual base · Book",
+      "year": "2018–present",
+      "type": "Philosophy of life · Book",
       "category": "Book",
       "one_liner": "What should stay constant in a world that keeps changing?",
-      "description": "Tree of Life is my spiritual base and an ongoing experiment in one question: how should a finite person live in a world that never stops changing?",
+      "description": "In 2016, around the time I graduated from college, I stood on the rooftop of a study building, looking at a tree four stories tall. Ten years earlier, it had been smaller than my palm. An idea gradually took shape: to explore how to become a tree.\n\nIn 2018, while studying at the University of Southern California, I learned about Turing Award laureate Leonard Adleman’s general theory of evolution. Inspired by it, I began to imagine writing a book: could a few enduring principles beneath a constantly changing world guide us throughout our lives?\n\nTree of Life is that exploration. Drawing on Eastern philosophy, modern science, and personal practice, I seek the enduring principles behind thinking itself: how to meet change with what remains constant, and how to make happiness depend less on luck.\n\nI am not looking for answers to everything, but for the ability to generate answers.\n\nNot yet formally published.",
       "cover": "/assets/works/tree-of-life.webp",
       "cover_alt": "生命之树 green book cover",
       "cover_fit": "contain",
       "aspect_ratio": "4 / 3",
       "tags": [
-        "Spiritual base",
-        "Mental models",
+        "Philosophy of life",
+        "Meta mental models",
         "Book"
       ],
       "links": {
@@ -212,32 +218,46 @@
       "i18n": {
         "zh": {
           "title": "生命之树",
-          "type": "精神基地 · 书",
+          "type": "生命哲学 · 书",
           "one_liner": "如何以不变应万变？",
-          "description": "《生命之树》是我的精神基地，也是一个持续进行的人生实验：在一个不断变化、充满偶然、无法完全控制的世界里，一个有限的人，如何找到不变之物，并据此理解、判断、行动，再让现实不断修正自己。它以「愿、悟、道、法、术、器、例、场、运、势」为十个根，连接从“什么值得发生”，到“如何看见真实”，再到判断、行动、反馈，以及我们无法逃离的环境、运气与趋势。另一个我常用的问法是：如何让幸福不只靠运气？不是消灭运气，而是让自己更能识别现实、做出判断、采取行动、从后果中学习，也给好运留下可以落地的接口。目前仍在持续修订，尚未正式出版；感兴趣可以邮件联系我。",
+          "description": "2016年，大学毕业前后，我站在自习室的天台上，望着眼前一棵四层楼高的树，忽然想到：十年前，它还没有我的手掌大。从那时起，一个想法逐渐清晰——探索成为一棵树。\n\n2018年，在南加州大学求学期间，跟随图灵奖得主 Leonard Adleman 学习其万物演化的大一统理论，深受启发，萌生了写一本书的念头：能否在纷繁变化的世界背后，找到少数不变的规律，以此指导我们度过一生？\n\n《生命之树》便是这场探索。我试图从东方哲学、现代科学与个人实践中，寻找思考背后不变的思考，探索如何以不变应万变，如何让幸福不只靠运气。\n\n我想寻找的不是万事的答案，而是生成答案的能力。\n\n尚未正式出版。",
           "cover_alt": "《生命之树》绿色书籍封面",
           "tags": [
-            "精神基地",
-            "心智模型",
+            "生命哲学",
+            "元心智模型",
             "书"
-          ]
+          ],
+          "year": "2018 — 至今",
+          "description_links": {
+            "探索成为一棵树": "https://willwang.one/2020/12/3-fall-and-rise",
+            "万物演化的大一统理论": "https://arxiv.org/abs/2402.10393"
+          }
         },
         "en": {
           "title": "Tree of Life",
-          "type": "Spiritual base · Book",
+          "type": "Philosophy of life · Book",
           "one_liner": "What should stay constant in a world that keeps changing?",
-          "description": "Tree of Life is my spiritual base and an ongoing attempt to answer one question: how should a finite person live in a world that never stops changing? Its ten roots — 愿, 悟, 道, 法, 术, 器, 例, 场, 运, 势 — connect what is worth pursuing with reality, judgment, action, feedback, circumstance, chance, and momentum. Another way I ask the same question is: how can happiness depend less on luck? Not by eliminating luck, but by becoming better able to recognize reality, make sound judgments, act, learn from consequences, choose better environments, and give good fortune somewhere to land. The manuscript is still under revision and has not yet been formally published; if it resonates, feel free to email me.",
+          "description": "In 2016, around the time I graduated from college, I stood on the rooftop of a study building, looking at a tree four stories tall. Ten years earlier, it had been smaller than my palm. An idea gradually took shape: to explore how to become a tree.\n\nIn 2018, while studying at the University of Southern California, I learned about Turing Award laureate Leonard Adleman’s general theory of evolution. Inspired by it, I began to imagine writing a book: could a few enduring principles beneath a constantly changing world guide us throughout our lives?\n\nTree of Life is that exploration. Drawing on Eastern philosophy, modern science, and personal practice, I seek the enduring principles behind thinking itself: how to meet change with what remains constant, and how to make happiness depend less on luck.\n\nI am not looking for answers to everything, but for the ability to generate answers.\n\nNot yet formally published.",
           "cover_alt": "Tree of Life green book cover",
           "tags": [
-            "Spiritual base",
-            "Mental models",
+            "Philosophy of life",
+            "Meta mental models",
             "Book"
-          ]
+          ],
+          "year": "2018–present",
+          "description_links": {
+            "to explore how to become a tree": "https://willwang.one/2020/12/3-fall-and-rise",
+            "general theory of evolution": "https://arxiv.org/abs/2402.10393"
+          }
         }
       },
       "featured": true,
       "status": "in revision",
-      "order": 5
+      "order": 5,
+      "description_links": {
+        "to explore how to become a tree": "https://willwang.one/2020/12/3-fall-and-rise",
+        "general theory of evolution": "https://arxiv.org/abs/2402.10393"
+      }
     },
     {
       "id": "good-things",
@@ -257,7 +277,7 @@
       ],
       "links": {
         "live": "https://goodthings-prototype.vercel.app/",
-        "github": "https://github.com/willwangcc/goodthings-prototype"
+        "open_source": "https://github.com/willwangcc/goodthings-starter"
       },
       "i18n": {
         "zh": {
@@ -296,7 +316,7 @@
       "type": "Protocol · Knowledge",
       "category": "Knowledge System",
       "one_liner": "How can finite minds make sense of an infinite world?",
-      "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
+      "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
       "cover": "/assets/works/sense-commons.webp",
       "cover_alt": "Sense Commons world understanding engine",
       "aspect_ratio": "4 / 3",
@@ -305,15 +325,13 @@
         "Knowledge",
         "AI"
       ],
-      "links": {
-        "github": "https://github.com/willwangcc/sense-commons"
-      },
+      "links": {},
       "i18n": {
         "zh": {
           "title": "Sense Commons",
           "type": "协议 · 知识",
           "one_liner": "有限的头脑，如何理解无限的世界？",
-          "description": "一套用于理解世界的协议与系统：把来源物化、生成结构化 artifacts，并让概念能够跨工具、跨情境复用。",
+          "description": "面对纷繁复杂的物质世界，门捷列夫用周期表揭示了元素之间的规律。知识世界是否也有类似的结构？内容无穷，而概念相对有限。Sense Commons 尝试将不同来源的知识沉淀为可共享、可连接、可复用的概念，让每一次新的输入，都成为理解世界的积累。",
           "cover_alt": "Sense Commons 世界理解引擎",
           "tags": [
             "协议",
@@ -325,7 +343,7 @@
           "title": "Sense Commons",
           "type": "Protocol · Knowledge",
           "one_liner": "How can finite minds make sense of an infinite world?",
-          "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
+          "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
           "cover_alt": "Sense Commons world understanding engine",
           "tags": [
             "Protocol",
@@ -394,7 +412,7 @@
       "type": "Game · VR · USC",
       "category": "Game",
       "one_liner": "Same battle, two players, different games?",
-      "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
+      "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.\n\nIn 2026, I revisited the project with a new version, further exploring asymmetric gameplay.",
       "cover": "/assets/works/not-today.webp",
       "cover_alt": "Not Today fantasy VR game artwork",
       "aspect_ratio": "4 / 3",
@@ -407,14 +425,14 @@
         "Team project"
       ],
       "links": {
-        "source": "https://www.youtube.com/watch?v=mMH2pkbBRtk"
+        "trailer": "https://www.youtube.com/watch?v=mMH2pkbBRtk"
       },
       "i18n": {
         "zh": {
           "title": "Not Today",
           "type": "游戏 · VR · USC",
           "one_liner": "同一场战斗，两个人玩的是不同游戏？",
-          "description": "一个在 USC 完成的团队游戏项目，围绕非对称的双边对抗展开：一名玩家以第一人称进入世界并推进地图，另一名玩家从塔防视角控制战场，随后双方角色可以互换。项目把 FPS、塔防策略、立体 3D 与 VR 组合进一个竞技游戏原型。",
+          "description": "一个在 USC 完成的团队游戏项目，围绕非对称的双边对抗展开：一名玩家以第一人称进入世界并推进地图，另一名玩家从塔防视角控制战场，随后双方角色可以互换。项目把 FPS、塔防策略、立体 3D 与 VR 组合进一个竞技游戏原型。\n\n2026 年，我重新制作了一版，继续探索这种非对称对抗的游戏体验。",
           "cover_alt": "Not Today USC 游戏原型",
           "tags": [
             "游戏",
@@ -429,7 +447,7 @@
           "title": "Not Today",
           "type": "Game · VR · USC",
           "one_liner": "Same battle, two players, different games?",
-          "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
+          "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.\n\nIn 2026, I revisited the project with a new version, further exploring asymmetric gameplay.",
           "cover_alt": "Not Today USC game prototype",
           "tags": [
             "Game",

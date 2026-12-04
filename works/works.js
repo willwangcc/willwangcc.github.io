@@ -83,6 +83,8 @@
         case_study: "Case study",
         source: "Source",
         concept_film: "Concept film",
+        open_source: "Open source",
+        trailer: "Trailer",
         email: "Email",
         lifetime: "Lifetime",
         about: "About",
@@ -116,6 +118,8 @@
         case_study: "案例",
         source: "来源",
         concept_film: "理念短片",
+        open_source: "开源",
+        trailer: "预告片",
         email: "邮件",
         lifetime: "Lifetime",
         about: "关于",
@@ -273,6 +277,31 @@
     }
   }
 
+  // Match only explicitly configured phrases in plain text; never interpret raw HTML.
+  function descriptionMarkup(view) {
+    const description = String(view.description || "");
+    const entries = Object.entries(view.description_links || {}).filter(([label, href]) => {
+      if (!label || typeof href !== "string") return false;
+      try { return new URL(href).protocol === "https:"; } catch (_) { return false; }
+    });
+    let cursor = 0;
+    let result = "";
+    while (cursor < description.length) {
+      let match = null;
+      for (const [label, href] of entries) {
+        const at = description.indexOf(label, cursor);
+        if (at !== -1 && (!match || at < match.at || (at === match.at && label.length > match.label.length))) {
+          match = { label, href, at };
+        }
+      }
+      if (!match) return result + escapeHtml(description.slice(cursor));
+      result += escapeHtml(description.slice(cursor, match.at));
+      result += `<a href="${escapeHtml(match.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(match.label)}</a>`;
+      cursor = match.at + match.label.length;
+    }
+    return result;
+  }
+
   function cardMarkup(item) {
     const view = localizedWork(item);
     const tags = Array.isArray(view.tags) && view.tags.length
@@ -296,7 +325,7 @@
       ${eyebrow ? `<div class="detail-eyebrow">${eyebrow}</div>` : ""}
       <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
       ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
-      ${view.description ? `<p class="detail-description">${escapeHtml(view.description)}</p>` : ""}
+      ${view.description ? `<p class="detail-description">${descriptionMarkup(view)}</p>` : ""}
       ${item === profile && view.motto ? `<p class="profile-motto">${escapeHtml(view.motto)}</p>` : ""}
       ${tags}
       ${trajectory}
