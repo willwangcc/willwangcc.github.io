@@ -398,7 +398,7 @@
       "type": "Game · VR · USC",
       "category": "Game",
       "one_liner": "Same battle, two players, different games?",
-      "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
+      "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.\n\nIn 2026, I revisited the project with a new version, further exploring asymmetric gameplay.",
       "cover": "/assets/works/not-today.webp",
       "cover_alt": "Not Today fantasy VR game artwork",
       "aspect_ratio": "4 / 3",
@@ -411,14 +411,14 @@
         "Team project"
       ],
       "links": {
-        "source": "https://www.youtube.com/watch?v=mMH2pkbBRtk"
+        "trailer": "https://www.youtube.com/watch?v=mMH2pkbBRtk"
       },
       "i18n": {
         "zh": {
           "title": "Not Today",
           "type": "游戏 · VR · USC",
           "one_liner": "同一场战斗，两个人玩的是不同游戏？",
-          "description": "一个在 USC 完成的团队游戏项目，围绕非对称的双边对抗展开：一名玩家以第一人称进入世界并推进地图，另一名玩家从塔防视角控制战场，随后双方角色可以互换。项目把 FPS、塔防策略、立体 3D 与 VR 组合进一个竞技游戏原型。",
+          "description": "一个在 USC 完成的团队游戏项目，围绕非对称的双边对抗展开：一名玩家以第一人称进入世界并推进地图，另一名玩家从塔防视角控制战场，随后双方角色可以互换。项目把 FPS、塔防策略、立体 3D 与 VR 组合进一个竞技游戏原型。\n\n2026 年，我重新制作了一版，继续探索这种非对称对抗的游戏体验。",
           "cover_alt": "Not Today USC 游戏原型",
           "tags": [
             "游戏",
@@ -433,7 +433,7 @@
           "title": "Not Today",
           "type": "Game · VR · USC",
           "one_liner": "Same battle, two players, different games?",
-          "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.",
+          "description": "A team game project built at USC around an asymmetric two-sided battle. One player enters the world in first-person and pushes through the map, while the opposing player controls the battlefield from a tower-defense view; the roles can then reverse. The project combined first-person shooting, tower-defense strategy, stereoscopic 3D, and VR into one competitive game prototype.\n\nIn 2026, I revisited the project with a new version, further exploring asymmetric gameplay.",
           "cover_alt": "Not Today USC game prototype",
           "tags": [
             "Game",
