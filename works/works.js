@@ -36,7 +36,9 @@
         type: "智人",
         drawer_title: "王之象",
         one_liner: "如何把时间的沙粒变成岁月的琉璃？",
-        description: "喜欢冬日晒暖阳，在夏日吹晚风。\n还有散步，在自然中，在脑海里。",
+        description: "是个人。他喜欢在冬日晒暖阳，在夏日吹晚风。还有散步，在自然中，在脑海里。\n\n以前做机器学习平台系统架构，在大小公司都呆过，说过单口喜剧，也奄奄一息过，新树发了芽，\n七年又一生，现在就想一个问题：如何把时间的沙粒变成岁月的琉璃？",
+        description_links: { "七年又一生": "https://lifetime-nine.vercel.app/" },
+        motto: "答案是：Open up, be present, do what matters.",
         trajectory: [
           { year: "2016–2023", place: "美国" },
           { year: "2024", place: "大理" },
