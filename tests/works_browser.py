@@ -143,6 +143,17 @@ with sync_playwright() as p:
     expect(page.locator(".opportunity-radar figcaption")).to_have_text("Instead of chasing opportunities, let them find you.")
     page.keyboard.press("Escape")
     expect(page.locator(".opportunity-radar")).to_have_count(0)
+    # Portable Base: bilingual copy and explicit film action, with stable deep link.
+    for lang, title, phrase, tags, label in [
+        ("zh", "宇宙基地", "让生活的基础保持稳定，让人生的可能性不断展开。", ["流动生活", "生活设计", "系统思维"], "理念短片 ↗"),
+        ("en", "Portable Base", "Keep the foundations of life stable, while opening up more possibilities for living.", ["Mobile living", "Living design", "Systems thinking"], "Concept film ↗"),
+    ]:
+        page.goto(BASE + f"/works/?lang={lang}#work=physical-base")
+        expect(page.locator("#card-title")).to_have_text(title)
+        expect(page.locator(".detail-description")).to_contain_text(phrase)
+        expect(page.locator(".detail-tags .detail-tag")).to_have_text(tags)
+        expect(page.locator(".detail-links a")).to_have_count(1)
+        expect(page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", "https://www.youtube.com/watch?v=aj0cN6cMaZM")
     page.goto(BASE + "/works/?lang=zh#work=a4-life")
     expect(page.locator(".opportunity-radar")).to_have_count(0)
     expect(page.locator("#card-title")).to_have_text("A4 Life")
