@@ -7,7 +7,7 @@ The Works page is a living deck, not a dashboard. It helps a stranger discover t
 1. **Overview First.** Show the whole collection before asking for a commitment. Keep cards compact (five columns on desktop, two on phones); a single selected card reveals the details. Allow natural scrolling as the collection grows.
 2. **Motion as Meaning.** Each illustration's movement expresses its work's idea. Static artwork must also stand alone; animation is finite, and reduced-motion preferences are respected.
 3. **Object Continuity.** Picking up a card carries the same illustration into a quiet, centered detail card; returning restores its slot, context and focus. Preserve direct links and graceful non-animated navigation.
-4. **Attention Budget.** Add works, not interface complexity. Category filters serve navigation; don't reintroduce recency labels, random discovery, visible sound controls or background music without a demonstrated user need. Maintain stable editorial ordering, not a rolling “recently building” list.
+4. **Attention Budget.** Add works, not interface complexity. The compact 中 / EN control precedes the horizontally scrolling category strip. It switches existing localized copy in place, preserves the current category, and remembers explicit language choice; a shared ?lang= link takes precedence on arrival. Category filters serve navigation; don't reintroduce recency labels, random discovery, visible sound controls or background music without a demonstrated user need. Maintain stable editorial ordering, not a rolling “recently building” list.
 
 ## Add or update a work
 

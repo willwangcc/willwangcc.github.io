@@ -333,3 +333,19 @@ body.immersion-open.immersion-returning .works-shell { opacity:1; }
 @media (prefers-reduced-motion:no-preference) {
   .card-stage[data-state="open"] .detail-art { animation:detail-reveal .14s ease both; }
 }
+
+/* Language is independent of category filtering and never scrolls with it. */
+.works-language-slot {
+  flex: 0 0 auto;
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid #59452740;
+}
+.works-language {
+  width: 40px;
+  padding-inline: 0;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .works-language-slot { padding-inline-end: 8px; }
+  .works-language { width: 44px; min-height: 44px; padding-inline: 0; }
+}
