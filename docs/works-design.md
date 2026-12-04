@@ -16,6 +16,10 @@ The Works page is a living deck, not a dashboard. It helps a stranger discover t
 - The personal card is defined separately in `works/works.js` and deliberately uses a photograph. The stable `deckLeadIds` list there pins the three opening works; do not update it as a weekly task. Keep existing IDs and published deep links intact.
 - Do not add unavailable or private project links. Update copy to reflect what actually exists, not planned capabilities.
 
+## Optional Living Back
+
+The selected detail card may expose a second face through the `animatedBack` registry in `works/living-explanation.js`. The front tells, the back shows. Register a work ID and a localized figure factory only when a visual explanation exists. The original artwork and detail copy remain untouched. A click on the card or its keyboard-accessible flip button turns the card; links never flip it. The back replays on entry, is static with reduced motion, and resets when the card closes. Do not add empty backs or new routes.
+
 ## Maintenance boundary and acceptance
 
 Keep Jekyll, the manifest, the shared renderer and the existing category/detail interactions. No new framework or generic card library is warranted until a real repeated need exists. Audio is original synthesized card foley, not music: new visitors are silent, existing opt-ins persist, and `?sound=on` / `?sound=off` explicitly changes that preference. Reduced motion is silent.

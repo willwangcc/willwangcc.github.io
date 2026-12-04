@@ -1,8 +1,7 @@
-/* Good Things: an optional explanation, outside the flight's cloned article. */
+/* Living Back: optional visual explanations registered by work ID. */
 (() => {
   const stage = document.getElementById("card-stage");
   const detail = document.getElementById("detail-card");
-  const layout = stage.querySelector(".stage-layout");
   const nodes = [
     [111,48,"创业","Startups",100,33,true],
     [245,57,"资助","Funding",261,42,true],
@@ -11,23 +10,11 @@
     [105,202,"学习","Learning",84,222,false],
     [64,124,"工作","Jobs",36,128,false]
   ];
-  let figure, observer;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function clear() {
-    observer?.disconnect();
-    observer = undefined;
-    figure?.remove();
-    figure = undefined;
-    layout.classList.remove("has-explanation");
-  }
-  function sync() {
-    if (stage.dataset.state !== "open" || detail.dataset.workId !== "good-things") {
-      clear(); return;
-    }
-    const zh = document.documentElement.lang.startsWith("zh");
-    if (figure?.dataset.lang === (zh ? "zh" : "en")) return;
-    clear();
-    figure = document.createElement("figure");
+  const animatedBack = new Map([["good-things", renderRadar]]);
+  let figure, toggle, front = [], animation, busy = false, back = false, workId, generation = 0;
+  function renderRadar(zh) {
+    const figure = document.createElement("figure");
     figure.className = "opportunity-radar";
     figure.dataset.lang = zh ? "zh" : "en";
     figure.innerHTML = `
@@ -46,18 +33,99 @@
         <text class="radar-step radar-step-three" x="170" y="260" text-anchor="middle">${zh?"将机会送到你面前":"Deliver"}</text>
       </svg>
       <figcaption>${zh?"从人找机会，到机会找人。":"Instead of chasing opportunities, let them find you."}</figcaption>`;
-    layout.classList.add("has-explanation");
-    layout.append(figure);
-    if (!reduced.matches && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(entries=>{
-        for (const entry of entries) entry.target.classList.toggle("is-playing", entry.isIntersecting);
-      }, {root:stage,threshold:.4});
-      observer.observe(figure);
+    return figure;
+  }
+  function clear() {
+    generation++;
+    animation?.cancel();
+    animation = undefined;
+    busy = false;
+    back = false;
+    front.forEach(el => { el.hidden = false; el.inert = false; });
+    front = [];
+    figure?.remove();
+    toggle?.remove();
+    figure = toggle = workId = undefined;
+    detail.classList.remove("has-living-back", "is-living-back");
+    detail.style.removeProperty("--front-height");
+  }
+  function updateLabel() {
+    const zh = document.documentElement.lang.startsWith("zh");
+    const label = back ? (zh ? "翻回文字面" : "Show description") : (zh ? "翻看动态演示" : "Show animated explanation");
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    toggle.setAttribute("aria-pressed", String(back));
+  }
+  function show(next) {
+    if (next) detail.style.setProperty("--front-height", detail.offsetHeight + "px");
+    back = next;
+    front.forEach(el => { el.hidden = back; el.inert = back; });
+    figure.hidden = !back;
+    detail.classList.toggle("is-living-back", back);
+    figure.classList.toggle("is-playing", back && !reduced.matches);
+    if (!back) detail.style.removeProperty("--front-height");
+    updateLabel();
+    stage.scrollTop = 0;
+  }
+  async function flip() {
+    if (!figure || busy || stage.dataset.state !== "open") return;
+    const next = !back;
+    if (document.activeElement !== toggle) toggle.focus({preventScroll:true});
+    if (reduced.matches || typeof detail.animate !== "function") { show(next); return; }
+    busy = true;
+    const token = generation;
+    try {
+      const direction = next ? 1 : -1;
+      animation = detail.animate([
+        {transform:"perspective(1100px) rotateY(0deg)"},
+        {transform:"perspective(1100px) rotateY("+(90*direction)+"deg)"}
+      ], {duration:300,easing:"ease-in",fill:"forwards"});
+      await animation.finished;
+      if (token !== generation || stage.dataset.state !== "open") return;
+      animation.cancel();
+      show(next);
+      animation = detail.animate([
+        {transform:"perspective(1100px) rotateY("+(-90*direction)+"deg)"},
+        {transform:"perspective(1100px) rotateY(0deg)"}
+      ], {duration:300,easing:"ease-out"});
+      await animation.finished;
+    } catch (_) { /* Closing or a motion preference change cancels the turn. */ }
+    finally {
+      if (token === generation) { animation?.cancel(); animation = undefined; busy = false; }
     }
   }
+  function sync() {
+    const id = detail.dataset.workId;
+    if (stage.dataset.state !== "open" || !animatedBack.has(id)) { clear(); return; }
+    const zh = document.documentElement.lang.startsWith("zh");
+    if (workId === id && figure?.isConnected && figure.dataset.lang === (zh ? "zh" : "en")) return;
+    clear();
+    workId = id;
+    front = [...detail.children];
+    figure = animatedBack.get(id)(zh);
+    figure.hidden = true;
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "living-back-toggle";
+    toggle.innerHTML = '<span aria-hidden="true">↻</span>';
+    updateLabel();
+    detail.classList.add("has-living-back");
+    detail.append(figure, toggle);
+  }
+  detail.addEventListener("click", event => {
+    if (!figure || event.defaultPrevented || event.target.closest("a, input, textarea, select, button:not(.living-back-toggle)")) return;
+    if (window.getSelection()?.toString() && !event.target.closest(".living-back-toggle")) return;
+    flip();
+  });
   new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:["data-state"]});
   new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:["data-work-id"]});
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  reduced.addEventListener("change",()=>{clear();sync();});
+  reduced.addEventListener("change",()=>{
+    generation++;
+    animation?.cancel();
+    animation = undefined;
+    busy = false;
+    figure?.classList.toggle("is-playing", back && !reduced.matches);
+  });
   sync();
 })();

@@ -391,7 +391,7 @@
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeCard(true);
     if (event.key === "Tab" && window.CardImmersion.isOpen()) {
-      const focusable = [...stage.querySelectorAll("button:not([disabled]), a[href]")];
+      const focusable = [...stage.querySelectorAll("button:not([disabled]), a[href]")].filter(el => !el.closest("[hidden], [inert]"));
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }

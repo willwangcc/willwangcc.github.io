@@ -1,5 +1,14 @@
-/* Living Explanation V0.1 — keeps the card and its flight geometry untouched. */
-.stage-layout.has-explanation { align-content:start; gap:30px; }
+/* Living Back V0.1 — optional second face, no change to the deck flight. */
+.detail-card.has-living-back { position:relative; cursor:pointer; }
+.detail-card.has-living-back > [hidden] { display:none !important; }
+.detail-card.is-living-back { min-height:var(--front-height, 400px); display:grid; place-items:center; padding:48px 10px 26px; }
+.living-back-toggle { position:absolute; top:14px; right:14px; width:44px; height:44px; display:grid; place-items:center; border:1px solid #b9a989; border-radius:50%; background:#f4ebd8ed; color:#514738; font-size:23px; cursor:pointer; line-height:1; z-index:1; }
+.living-back-toggle:focus-visible { outline:2px solid #507d5b; outline-offset:3px; }
+.detail-card.is-living-back .opportunity-radar { padding:0 8px; }
+@media (prefers-reduced-motion:reduce) {
+  .opportunity-radar .radar-delivery { opacity:1; transform:translate(var(--dx),var(--dy)); }
+  .opportunity-radar .radar-step-three { opacity:1; }
+}
 .opportunity-radar { width:min(100%,382px); margin:0; padding:0 12px 20px; color:#514738; text-align:center; }
 .opportunity-radar svg { width:100%; height:auto; display:block; overflow:visible; }
 .opportunity-radar figcaption { font-size:16px; font-weight:600; line-height:1.5; }
