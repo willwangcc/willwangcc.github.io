@@ -36,7 +36,7 @@
         type: "智人",
         drawer_title: "王之象",
         one_liner: "如何把时间的沙粒变成岁月的琉璃？",
-        description: "在冬日晒暖阳，在夏日吹晚风。\n多一些时间散步，在自然中，在脑海里。",
+        description: "喜欢冬日晒暖阳，在夏日吹晚风。\n还有散步，在自然中，在脑海里。",
         trajectory: [
           { year: "2016–2023", place: "美国" },
           { year: "2024", place: "大理" },
