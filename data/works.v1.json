@@ -345,41 +345,41 @@
       "type": "Living design experiment",
       "category": "Knowledge System",
       "one_liner": "How can we have a home while living on the move?",
-      "description": "Five years, four cities, and six moves led me to a question: can I move somewhere new without having to start my life over?\n\nPortable Base is an ongoing experiment in designing a stable foundation for a changing life. Through modular belongings, reconstructable spaces, and simple daily routines, it explores how home can become less dependent on location.\n\nKeep the foundations of life stable, leaving more time and energy for exploration, experience, and creation.\n\nA base is not a destination, but a point of departure.",
+      "description": "Five years, four cities, and six moves led me to a question: can I move somewhere new without having to start my life over?\n\nStarting with an eight-square-meter room and an experiment in rebuilding a living space in one day, I began exploring how belongings, spaces, and daily routines could become less dependent on a fixed location.\n\nKeep the foundations of life stable, while opening up more possibilities for living.\n\nA base is not a destination, but a point of departure.",
       "cover": "https://i.ytimg.com/vi/aj0cN6cMaZM/hqdefault.jpg",
       "cover_alt": "Portable Base portable living space",
       "aspect_ratio": "4 / 3",
       "tags": [
         "Mobile living",
         "Living design",
-        "Modularity"
+        "Systems thinking"
       ],
       "links": {
-        "source": "https://www.youtube.com/watch?v=aj0cN6cMaZM"
+        "concept_film": "https://www.youtube.com/watch?v=aj0cN6cMaZM"
       },
       "i18n": {
         "zh": {
           "title": "宇宙基地",
           "type": "生活设计实验",
           "one_liner": "如何在流动中拥有一个家？",
-          "description": "五年，四座城市，六次搬家，让我开始思考：能不能换一个地方生活，却不必重新开始生活？\n\n宇宙基地是一个持续进行的生活设计实验。通过模块化的物品、可重建的空间、简单而稳定的日常秩序，构建一个不依赖固定地点的生活基地。\n\n让生活的基础尽可能稳定，把有限的时间与精力留给探索、体验和创造。\n\n基地不是目的地，而是出发地。",
+          "description": "五年，四座城市，六次搬家，让我开始思考：能不能换一个地方生活，却不必重新开始生活？\n\n从八平米的房间、一天重建生活空间的实验出发，我开始探索如何让物品、空间和日常秩序不再依赖固定的地点。\n\n让生活的基础保持稳定，让人生的可能性不断展开。\n\n基地不是目的地，而是出发地。",
           "cover_alt": "宇宙基地可携带生活空间",
           "tags": [
             "流动生活",
             "生活设计",
-            "模块化"
+            "系统思维"
           ]
         },
         "en": {
           "title": "Portable Base",
           "type": "Living design experiment",
           "one_liner": "How can we have a home while living on the move?",
-          "description": "Five years, four cities, and six moves led me to a question: can I move somewhere new without having to start my life over?\n\nPortable Base is an ongoing experiment in designing a stable foundation for a changing life. Through modular belongings, reconstructable spaces, and simple daily routines, it explores how home can become less dependent on location.\n\nKeep the foundations of life stable, leaving more time and energy for exploration, experience, and creation.\n\nA base is not a destination, but a point of departure.",
+          "description": "Five years, four cities, and six moves led me to a question: can I move somewhere new without having to start my life over?\n\nStarting with an eight-square-meter room and an experiment in rebuilding a living space in one day, I began exploring how belongings, spaces, and daily routines could become less dependent on a fixed location.\n\nKeep the foundations of life stable, while opening up more possibilities for living.\n\nA base is not a destination, but a point of departure.",
           "cover_alt": "Portable Base portable living space",
           "tags": [
             "Mobile living",
             "Living design",
-            "Modularity"
+            "Systems thinking"
           ]
         }
       },
