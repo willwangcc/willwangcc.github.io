@@ -59,37 +59,43 @@
       "year": 2026,
       "type": "Product · AI",
       "category": "App",
-      "one_liner": "Can our minds meet before we do?",
-      "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
+      "one_liner": "Can minds meet before people do?",
+      "description": "An experiment in the future of social connection. A digital world where AI counterparts could meet, converse, and discover common ground before their human counterparts ever meet.",
       "cover": "/assets/works/room-mind.svg",
       "cover_alt": "Room Mind illustration",
       "aspect_ratio": "4 / 3",
       "tags": [
-        "AI",
-        "Social experiments"
+        "AI Agents",
+        "Social Experiment",
+        "Virtual World"
       ],
-      "links": {},
+      "links": {
+        "live": "https://roommind.net/",
+        "inspiration": "https://xhslink.cn/o/7syWSGvq6fT"
+      },
       "i18n": {
         "en": {
           "title": "Room Mind",
           "type": "Product · AI",
-          "one_liner": "Can our minds meet before we do?",
-          "description": "An experiment in how people might meet and connect in the age of AI. A simulated island lets fictional AI personas encounter each other and converse. Currently in development.",
+          "one_liner": "Can minds meet before people do?",
+          "description": "An experiment in the future of social connection. A digital world where AI counterparts could meet, converse, and discover common ground before their human counterparts ever meet.",
           "cover_alt": "Room Mind illustration",
           "tags": [
-            "AI",
-            "Social experiments"
+            "AI Agents",
+            "Social Experiment",
+            "Virtual World"
           ]
         },
         "zh": {
           "title": "Room Mind",
           "type": "产品 · AI",
           "one_liner": "能不能让思想先于人相遇？",
-          "description": "一个关于 AI 时代人与人如何相遇和建立连接的实验。模拟岛屿上的虚构 AI 角色会相遇、交谈。目前正在开发中。",
+          "description": "一个关于未来社交的实验。构建一个数字世界，让人们的 AI 分身先于本人相遇、交谈、发现共鸣，探索人与人建立连接的新方式。",
           "cover_alt": "Room Mind 插画",
           "tags": [
-            "AI",
-            "社交实验"
+            "AI Agent",
+            "社交实验",
+            "虚拟世界"
           ]
         }
       },
