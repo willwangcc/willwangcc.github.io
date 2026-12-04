@@ -295,6 +295,7 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 .card-title { margin:8px 0 0; font-size:clamp(28px,4.5vw,38px); font-weight:690; letter-spacing:-.045em; line-height:1.1; overflow-wrap:anywhere; }
 .detail-one-liner { margin:12px 0 0; font-size:17px; line-height:1.55; color:#514738; }
 .detail-description { margin:20px 0 0; padding-top:18px; border-top:1px solid #89745635; font-size:15px; line-height:1.7; color:#514738; white-space:pre-line; overflow-wrap:anywhere; }
+.detail-description a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .detail-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
 .detail-tag { padding:4px 8px; border:1px solid #89745645; color:#514738; border-radius:999px; font-size:11px; }
 .profile-motto { margin:12px 0 0; color:#76654e; font-size:13px; font-style:italic; line-height:1.6; }
@@ -332,4 +333,20 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 body.immersion-open.immersion-returning .works-shell { opacity:1; }
 @media (prefers-reduced-motion:no-preference) {
   .card-stage[data-state="open"] .detail-art { animation:detail-reveal .14s ease both; }
+}
+
+/* Language is independent of category filtering and never scrolls with it. */
+.works-language-slot {
+  flex: 0 0 auto;
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid #59452740;
+}
+.works-language {
+  width: 40px;
+  padding-inline: 0;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .works-language-slot { padding-inline-end: 8px; }
+  .works-language { width: 44px; min-height: 44px; padding-inline: 0; }
 }

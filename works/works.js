@@ -2,6 +2,7 @@
   const DATA_URL = "/data/works.v1.json";
   const grid = document.getElementById("works-grid");
   const filters = document.getElementById("works-filters");
+  const languageButton = document.getElementById("works-language");
   const deckLeadIds = ["room-mind", "a4-life", "word-history"];
   let motionObserver = null;
   const playedOnEntry = new Set();
@@ -11,6 +12,7 @@
 
   let works = [];
   let activeCategory = "all";
+  let loadState = "loading";
 
   const categoryOrder = ["Personal", "Film", "Book", "App", "Knowledge System", "Video", "Game"];
   const profile = {
@@ -78,9 +80,10 @@
       links: {
         live: "Live",
         github: "GitHub",
-        open_source: "Open source",
         case_study: "Case study",
         source: "Source",
+        open_source: "Open source",
+        trailer: "Trailer",
         email: "Email",
         lifetime: "Lifetime",
         about: "About",
@@ -111,9 +114,10 @@
       links: {
         live: "在线",
         github: "GitHub",
-        open_source: "开源",
         case_study: "案例",
         source: "来源",
+        open_source: "开源",
+        trailer: "预告片",
         email: "邮件",
         lifetime: "Lifetime",
         about: "关于",
@@ -128,7 +132,7 @@
     try { return localStorage.getItem("works-locale"); } catch (_) { return null; }
   })();
   const browserLocale = navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
-  const locale = supportedLocales.has(queryLocale)
+  let locale = supportedLocales.has(queryLocale)
     ? queryLocale
     : supportedLocales.has(storedLocale)
       ? storedLocale
@@ -161,6 +165,9 @@
     filters.setAttribute("aria-label", t.filtersAria);
     grid.setAttribute("aria-label", t.gridAria);
     closeButton.setAttribute("aria-label", t.closeAria);
+    languageButton.textContent = locale === "zh" ? "EN" : "中";
+    languageButton.lang = locale === "zh" ? "en" : "zh-CN";
+    languageButton.setAttribute("aria-label", locale === "zh" ? "Switch to English" : "切换到中文");
   }
 
   function visibleWorks() {
@@ -168,6 +175,10 @@
       return [profile, ...deckLeadIds.map(id => works.find(item => item.id === id)).filter(Boolean), ...works.filter(item => !deckLeadIds.includes(item.id))];
     }
     return [profile, ...works].filter(item => item.category === activeCategory);
+  }
+
+  function filterLabel(id) {
+    return id === "all" ? `${copy[locale].all} (${works.length + 1})` : copy[locale].categories[id] || id;
   }
 
   function renderFilters() {
@@ -182,6 +193,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "works-filter";
+      button.dataset.category = id;
       button.textContent = label;
       button.setAttribute("aria-controls", grid.id);
       button.setAttribute("aria-pressed", String(activeCategory === id));
@@ -195,6 +207,38 @@
       filters.appendChild(button);
     });
   }
+
+  function switchLanguage() {
+    locale = locale === "en" ? "zh" : "en";
+    try { localStorage.setItem("works-locale", locale); } catch (_) { /* optional storage */ }
+    // Keep explicit deep links reloadable without adding a browser history entry.
+    const url = new URL(location.href);
+    url.searchParams.set("lang", locale);
+    history.replaceState(history.state, "", url);
+    applyStaticCopy();
+
+    if (loadState !== "ready") {
+      grid.querySelector(".works-state").textContent = copy[locale][loadState];
+      return;
+    }
+
+    // Update text in place: preserve selection, artwork, focus and scroll context.
+    for (const button of filters.querySelectorAll("[data-category]")) {
+      button.textContent = filterLabel(button.dataset.category);
+    }
+    const items = new Map(visibleWorks().map(item => [item.id, item]));
+    for (const card of grid.querySelectorAll("[data-work-id]")) {
+      const view = localizedWork(items.get(card.dataset.workId));
+      card.querySelector(".work-name").textContent = view.title;
+      card.querySelector(".work-question").textContent = view.one_liner || "";
+      const fallback = card.querySelector(".work-card-fallback");
+      if (fallback) fallback.textContent = view.title;
+      card.setAttribute("aria-label", [copy[locale].open, view.title, view.one_liner].filter(Boolean).join(" · "));
+    }
+    if (!items.size) grid.querySelector(".works-state").textContent = copy[locale].empty;
+  }
+
+  languageButton.addEventListener("click", switchLanguage);
 
   function makeCard(item) {
     return window.LivingCard.render(item, localizedWork(item), {
@@ -231,6 +275,31 @@
     }
   }
 
+  // Match only explicitly configured phrases in plain text; never interpret raw HTML.
+  function descriptionMarkup(view) {
+    const description = String(view.description || "");
+    const entries = Object.entries(view.description_links || {}).filter(([label, href]) => {
+      if (!label || typeof href !== "string") return false;
+      try { return new URL(href).protocol === "https:"; } catch (_) { return false; }
+    });
+    let cursor = 0;
+    let result = "";
+    while (cursor < description.length) {
+      let match = null;
+      for (const [label, href] of entries) {
+        const at = description.indexOf(label, cursor);
+        if (at !== -1 && (!match || at < match.at || (at === match.at && label.length > match.label.length))) {
+          match = { label, href, at };
+        }
+      }
+      if (!match) return result + escapeHtml(description.slice(cursor));
+      result += escapeHtml(description.slice(cursor, match.at));
+      result += `<a href="${escapeHtml(match.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(match.label)}</a>`;
+      cursor = match.at + match.label.length;
+    }
+    return result;
+  }
+
   function cardMarkup(item) {
     const view = localizedWork(item);
     const tags = Array.isArray(view.tags) && view.tags.length
@@ -254,7 +323,7 @@
       ${eyebrow ? `<div class="detail-eyebrow">${eyebrow}</div>` : ""}
       <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
       ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
-      ${view.description ? `<p class="detail-description">${escapeHtml(view.description)}</p>` : ""}
+      ${view.description ? `<p class="detail-description">${descriptionMarkup(view)}</p>` : ""}
       ${item === profile && view.motto ? `<p class="profile-motto">${escapeHtml(view.motto)}</p>` : ""}
       ${tags}
       ${trajectory}
@@ -342,12 +411,14 @@
         .filter(item => item && item.id && item.title && item.featured !== false && item.status !== "hidden")
         .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
+      loadState = "ready";
       renderFilters();
       renderGrid(visibleWorks());
       syncFromUrl();
     })
     .catch((error) => {
       console.error(error);
+      loadState = "error";
       grid.innerHTML = `<p class="works-state">${escapeHtml(copy[locale].error)}</p>`;
     });
 })();
