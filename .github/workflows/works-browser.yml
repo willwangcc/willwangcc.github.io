@@ -38,6 +38,7 @@ jobs:
           node --check works/card-sound.js
           node --check works/card-immersion.js
           node --check works/works.js
+          node --check works/living-explanation.js
           python -m http.server 4000 --directory /tmp/works-site >/tmp/works-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4000/works/ >/dev/null && break; sleep 1; done
           python tests/works_browser.py
