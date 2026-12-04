@@ -78,6 +78,7 @@
       links: {
         live: "Live",
         github: "GitHub",
+        open_source: "Open source",
         case_study: "Case study",
         source: "Source",
         email: "Email",
@@ -110,6 +111,7 @@
       links: {
         live: "在线",
         github: "GitHub",
+        open_source: "开源",
         case_study: "案例",
         source: "来源",
         email: "邮件",

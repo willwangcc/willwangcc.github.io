@@ -100,6 +100,14 @@ with sync_playwright() as p:
     expect(page.locator("#works-grid [data-work-id='room-mind']")).to_have_class("work-card")
     page.get_by_role("button", name="All (10)", exact=True).click()
     expect(page.locator("#works-grid .work-card")).to_have_count(10)
+    # Good Things exposes the public starter repo, not the previous prototype repo.
+    for lang, labels in [("en", ["Live ↗", "Open source ↗"]), ("zh", ["在线 ↗", "开源 ↗"])]:
+        page.goto(BASE + f"/works/?lang={lang}#work=good-things")
+        expect(page.locator("#card-title")).to_have_text("Good Things")
+        links = page.locator("#detail-card .detail-links a")
+        expect(links).to_have_text(labels)
+        expect(links.nth(0)).to_have_attribute("href", "https://goodthings-prototype.vercel.app/")
+        expect(links.nth(1)).to_have_attribute("href", "https://github.com/willwangcc/goodthings-starter")
     page.goto(BASE + "/works/?lang=zh#work=a4-life")
     expect(page.locator("#card-title")).to_have_text("A4 Life")
     expect(page.locator(".detail-one-liner")).to_have_text("如何心想事成？")
