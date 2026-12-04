@@ -297,7 +297,7 @@
       "type": "Protocol · Knowledge",
       "category": "Knowledge System",
       "one_liner": "How can finite minds make sense of an infinite world?",
-      "description": "Mendeleev’s periodic table revealed patterns among elements and helped predict elements yet to be discovered. Sense Commons explores how to extend this power to other fields: connecting fragmented knowledge into shared, reusable structures that help us discover the unknown from the known.",
+      "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
       "cover": "/assets/works/sense-commons.webp",
       "cover_alt": "Sense Commons world understanding engine",
       "aspect_ratio": "4 / 3",
@@ -312,7 +312,7 @@
           "title": "Sense Commons",
           "type": "协议 · 知识",
           "one_liner": "有限的头脑，如何理解无限的世界？",
-          "description": "门捷列夫用一张周期表揭示了元素之间的规律，甚至预见了尚未发现的元素。Sense Commons 尝试将这种能力推广到更多领域：让零散的知识形成可共享、可复用的结构，让我们从已知发现未知。",
+          "description": "面对纷繁复杂的物质世界，门捷列夫用周期表揭示了元素之间的规律。知识世界是否也有类似的结构？内容无穷，而概念相对有限。Sense Commons 尝试将不同来源的知识沉淀为可共享、可连接、可复用的概念，让每一次新的输入，都成为理解世界的积累。",
           "cover_alt": "Sense Commons 世界理解引擎",
           "tags": [
             "协议",
@@ -324,7 +324,7 @@
           "title": "Sense Commons",
           "type": "Protocol · Knowledge",
           "one_liner": "How can finite minds make sense of an infinite world?",
-          "description": "Mendeleev’s periodic table revealed patterns among elements and helped predict elements yet to be discovered. Sense Commons explores how to extend this power to other fields: connecting fragmented knowledge into shared, reusable structures that help us discover the unknown from the known.",
+          "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
           "cover_alt": "Sense Commons world understanding engine",
           "tags": [
             "Protocol",
