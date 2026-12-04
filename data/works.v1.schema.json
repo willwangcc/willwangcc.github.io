@@ -13,13 +13,19 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "descriptionLinks": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^https://" }
+    },
     "localizedWork": {
       "type": "object",
       "properties": {
         "title": { "type": "string", "minLength": 1 },
+        "year": { "type": [ "integer", "string" ] },
         "type": { "type": "string" },
         "one_liner": { "type": "string" },
         "description": { "type": "string" },
+        "description_links": { "$ref": "#/$defs/descriptionLinks" },
         "cover_alt": { "type": "string" },
         "tags": {
           "type": "array",
@@ -39,6 +45,7 @@
         "category": { "type": "string" },
         "one_liner": { "type": "string" },
         "description": { "type": "string" },
+        "description_links": { "$ref": "#/$defs/descriptionLinks" },
         "cover": { "type": "string" },
         "cover_alt": { "type": "string" },
         "cover_fit": { "enum": ["cover", "contain"] },
