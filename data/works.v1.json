@@ -302,7 +302,7 @@
       "type": "Protocol · Knowledge",
       "category": "Knowledge System",
       "one_liner": "How can finite minds make sense of an infinite world?",
-      "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
+      "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
       "cover": "/assets/works/sense-commons.webp",
       "cover_alt": "Sense Commons world understanding engine",
       "aspect_ratio": "4 / 3",
@@ -311,15 +311,13 @@
         "Knowledge",
         "AI"
       ],
-      "links": {
-        "github": "https://github.com/willwangcc/sense-commons"
-      },
+      "links": {},
       "i18n": {
         "zh": {
           "title": "Sense Commons",
           "type": "协议 · 知识",
           "one_liner": "有限的头脑，如何理解无限的世界？",
-          "description": "一套用于理解世界的协议与系统：把来源物化、生成结构化 artifacts，并让概念能够跨工具、跨情境复用。",
+          "description": "面对纷繁复杂的物质世界，门捷列夫用周期表揭示了元素之间的规律。知识世界是否也有类似的结构？内容无穷，而概念相对有限。Sense Commons 尝试将不同来源的知识沉淀为可共享、可连接、可复用的概念，让每一次新的输入，都成为理解世界的积累。",
           "cover_alt": "Sense Commons 世界理解引擎",
           "tags": [
             "协议",
@@ -331,7 +329,7 @@
           "title": "Sense Commons",
           "type": "Protocol · Knowledge",
           "one_liner": "How can finite minds make sense of an infinite world?",
-          "description": "A protocol and system for materializing sources, generating structured artifacts, and making concepts reusable across tools and contexts.",
+          "description": "Faced with the diversity of matter, Mendeleev used the periodic table to reveal patterns among elements. Could knowledge have a similar structure? Content is unbounded, but concepts are relatively stable and reusable. Sense Commons seeks to connect knowledge from different sources around shared concepts, so each new input can build on our understanding of the world.",
           "cover_alt": "Sense Commons world understanding engine",
           "tags": [
             "Protocol",
