@@ -58,8 +58,8 @@
       "year": 2026,
       "type": "Product · AI",
       "category": "App",
-      "one_liner": "Can AI help us meet more meaningfully in the real world?",
-      "description": "As AI continues to enrich virtual worlds, real-world encounters are becoming increasingly rare.\n\nRoom Mind explores another possibility: using AI to help people rediscover the world around them, get to know the people who are there, and build genuine connections.\n\nAI is not the purpose of social interaction, but the infrastructure for real-world encounters.",
+      "one_liner": "What if a space had a mind of its own?",
+      "description": "As AI continues to enrich virtual worlds, Room Mind explores another possibility: giving physical spaces intelligence, so they can understand the people, events, and things within them and discover connections that might otherwise go unnoticed.\n\nHelping people rediscover the world around them, get to know the people who are there, and build genuine connections.\n\nAI is not the purpose of social interaction, but the infrastructure for real-world encounters.",
       "cover": "/assets/works/room-mind.svg",
       "cover_alt": "Room Mind illustration",
       "aspect_ratio": "4 / 3",
@@ -75,8 +75,8 @@
         "en": {
           "title": "Room Mind",
           "type": "Product · AI",
-          "one_liner": "Can AI help us meet more meaningfully in the real world?",
-          "description": "As AI continues to enrich virtual worlds, real-world encounters are becoming increasingly rare.\n\nRoom Mind explores another possibility: using AI to help people rediscover the world around them, get to know the people who are there, and build genuine connections.\n\nAI is not the purpose of social interaction, but the infrastructure for real-world encounters.",
+          "one_liner": "What if a space had a mind of its own?",
+          "description": "As AI continues to enrich virtual worlds, Room Mind explores another possibility: giving physical spaces intelligence, so they can understand the people, events, and things within them and discover connections that might otherwise go unnoticed.\n\nHelping people rediscover the world around them, get to know the people who are there, and build genuine connections.\n\nAI is not the purpose of social interaction, but the infrastructure for real-world encounters.",
           "cover_alt": "Room Mind illustration",
           "tags": [
             "Spatial Intelligence",
@@ -87,8 +87,8 @@
         "zh": {
           "title": "Room Mind",
           "type": "产品 · AI",
-          "one_liner": "AI 能否让我们在现实中更有意义地相遇？",
-          "description": "当 AI 不断丰富虚拟世界，真实的相遇却日益稀缺。\n\nRoom Mind 探索另一种可能：借助 AI，让人重新发现身边的世界，认识在场的人，建立真实的连接。\n\nAI 不是社交的目的，而是真实相遇的基础设施。",
+          "one_liner": "如果空间拥有自己的心智？",
+          "description": "当 AI 不断丰富虚拟世界，Room Mind 探索另一种可能：赋予现实空间智能，让空间理解其中的人、事、物，发现尚未被察觉的连接。\n\n让人重新发现身边的世界，认识在场的人，建立真实的连接。\n\nAI 不是社交的目的，而是真实相遇的基础设施。",
           "cover_alt": "Room Mind 插画",
           "tags": [
             "空间智能",
