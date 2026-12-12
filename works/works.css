@@ -298,7 +298,11 @@ body.immersion-open .works-shell { opacity:0; pointer-events:none; }
 .detail-description a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .detail-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
 .detail-tag { padding:4px 8px; border:1px solid #89745645; color:#514738; border-radius:999px; font-size:11px; }
-.profile-motto { margin:12px 0 0; color:#76654e; font-size:13px; font-style:italic; line-height:1.6; }
+.profile-answer { margin:18px 0 0; }
+.profile-motto-label { margin:0 0 6px; color:#514738; font-size:15px; line-height:1.55; }
+.profile-motto { margin:0; color:inherit; font-size:18px; font-weight:500; font-style:normal; line-height:1.65; overflow-wrap:anywhere; }
+.profile-motto span { display:block; }
+.profile-motto-original { margin:8px 0 0; color:#76654e; font-size:13px; font-style:normal; line-height:1.6; overflow-wrap:anywhere; }
 .profile-trajectory { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:20px 0 0; padding:16px 0 0; border-top:1px solid #89745635; }
 .profile-trajectory li { position:relative; display:grid; grid-template-rows:32px 12px auto; justify-items:center; align-items:center; text-align:center; min-width:0; }
 .trajectory-place { align-self:end; padding:0 2px 4px; color:#514738; font-size:11px; line-height:1.2; }

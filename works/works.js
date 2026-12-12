@@ -38,7 +38,8 @@
         one_liner: "如何把时间的沙粒变成岁月的琉璃？",
         description: "是个人。\n\n他喜欢在冬日晒暖阳，在夏日吹晚风。\n还有散步，在自然中，在脑海里。\n\n以前在大小公司都写过代码，\n帮人抓水军，找丢了的钱。\n说过单口喜剧，也奄奄一息过，\n新树发了芽，七年又一生。\n\n现在就想一个问题：\n如何把时间的沙粒变成岁月的琉璃？",
         description_links: { "七年又一生": "https://lifetime-nine.vercel.app/" },
-        motto: "答案是：Open up, be present, do what matters.",
+        motto_label: "答案是：",
+        motto: "让万物穿过我，\n活在此时此地此身，\n做要紧的事。",
         trajectory: [
           { year: "2016–2023", place: "美国" },
           { year: "2024", place: "大理" },
@@ -328,7 +329,7 @@
       <h2 id="card-title" class="card-title">${escapeHtml(view.drawer_title || view.title)}</h2>
       ${view.one_liner ? `<p class="detail-one-liner">${escapeHtml(view.one_liner)}</p>` : ""}
       ${view.description ? `<p class="detail-description">${descriptionMarkup(view)}</p>` : ""}
-      ${item === profile && view.motto ? `<p class="profile-motto">${escapeHtml(view.motto)}</p>` : ""}
+      ${item === profile && view.motto ? `<div class="profile-answer">${view.motto_label ? `<p class="profile-motto-label">${escapeHtml(view.motto_label)}</p>` : ""}<p class="profile-motto">${view.motto.split("\n").map(line => `<span>${escapeHtml(line)}</span>`).join("")}</p>${locale === "zh" ? `<p class="profile-motto-original" lang="en">${escapeHtml(profile.motto)}</p>` : ""}</div>` : ""}
       ${tags}
       ${trajectory}
       ${links ? `<div class="detail-links">${links}</div>` : ""}
