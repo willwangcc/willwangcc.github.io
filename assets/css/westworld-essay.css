@@ -1,0 +1,99 @@
+/* Used only by the westworld-essay layout. No global article styles. */
+.westworld-essay {
+  counter-reset: essay-section;
+  color: #404040;
+}
+.westworld-essay p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  color: #404040;
+}
+.westworld-essay > p:first-child {
+  color: #707070;
+  margin-bottom: 36px;
+}
+.westworld-essay h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  counter-increment: essay-section;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #252525;
+  margin: 56px 0 24px;
+}
+.westworld-essay h2:first-of-type { margin-top: 36px; }
+.westworld-essay h2::before {
+  content: counter(essay-section, decimal-leading-zero);
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #777;
+}
+.westworld-essay table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 36px 0 40px;
+  color: #404040;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.westworld-essay th,
+.westworld-essay td {
+  border: 0;
+  border-bottom: 1px solid #e5e5e2;
+  padding: 12px 12px;
+  background: transparent;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.westworld-essay th { color: #252525; font-weight: 650; border-bottom-color: #bcbcb8; }
+.westworld-essay th:first-child { width: 22%; }
+.westworld-essay th:nth-child(2) { width: 34%; }
+.westworld-essay td:first-child { font-weight: 600; color: #555; }
+.westworld-essay td:last-child,
+.westworld-essay th:last-child { padding-right: 0; }
+.westworld-essay td:first-child,
+.westworld-essay th:first-child { padding-left: 0; }
+.westworld-essay p img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 32px auto;
+}
+.westworld-essay .essay-insight {
+  font-weight: 600;
+  color: #252525;
+  margin-top: 32px;
+  margin-bottom: 28px;
+}
+.westworld-essay .essay-question {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #252525;
+  margin-top: 48px;
+  margin-bottom: 58px;
+}
+.westworld-essay .essay-signoff {
+  color: #686868;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+@media (max-width: 600px) {
+  .westworld-essay h2 { margin-top: 48px; font-size: 20px; gap: 12px; }
+  .westworld-essay table { font-size: 14px; margin: 28px 0 36px; }
+  .westworld-essay th, .westworld-essay td { padding: 10px 6px; }
+  .westworld-essay th:first-child { width: 23%; }
+  .westworld-essay th:nth-child(2) { width: 33%; }
+  .westworld-essay .essay-question { font-size: 23px; margin-top: 40px; margin-bottom: 48px; }
+}
