@@ -38,6 +38,8 @@ published: true
 
 你辛辛苦苦走出一条路，后来的人却可以直接沿着你画好的地图走。
 
+就在前几天，[一位独立游戏开发者说](https://bsky.app/profile/rozzgames.bsky.social/post/3n4y53fgk6c2d)，他花了五年开发的赛车游戏《SPGP Super Polygon Grand Prix》，有人用 ChatGPT 花了 11 美元、20 分钟，就做出了一个仿制版。
+
 ## 西部世界
 
 我忽然想起了《西部世界》。
