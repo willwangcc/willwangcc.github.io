@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" width="800" height="436" role="img" aria-labelledby="title desc">
+  <title id="title">旗帜、船、水位与航向</title>
+  <desc id="desc">左侧固定的旗帜是一次探索的成果，也可能成为 AI 发现已验证机会的地标；中间浮船代表持续探索的能力；虚线是旧水位，向上箭头表示 AI 提升通用能力的水位；船向右驶向自己选择的目的地。</desc>
+  <rect width="400" height="218" rx="10" fill="#F6F4ED"/>
+  <path d="M0 112 Q20 107 40 112 T80 112 T120 112 T160 112 T200 112 T240 112 T280 112 T320 112 T360 112 T400 112 V176 H0Z" fill="#A6CDD9"/>
+  <path d="M0 112 Q20 107 40 112 T80 112 T120 112 T160 112 T200 112 T240 112 T280 112 T320 112 T360 112 T400 112" stroke="#518FA8" stroke-width="1.3" fill="none"/>
+  <path d="M0 151 H400" stroke="#518FA8" stroke-dasharray="5 4" opacity=".75"/>
+  <path d="M43 176 L65 151 H112 L135 176Z" fill="#AEA08B"/>
+  <circle cx="103" cy="70" r="28" fill="none" stroke="#C8644F" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
+  <circle cx="103" cy="70" r="40" fill="none" stroke="#C8644F" stroke-width="1" stroke-dasharray="3 4" opacity=".32"/>
+  <path d="M83 151 V57" stroke="#65584A" stroke-width="3"/>
+  <path d="M85 57 L130 65 L85 83Z" fill="#C8644F"/>
+  <path d="M194 106 H286 L270 131 H215Z" fill="#65584A"/>
+  <path d="M239 106 V43" stroke="#65584A" stroke-width="2.5"/>
+  <path d="M235 46 L198 100 H235Z" fill="#D9A94F"/>
+  <path d="M243 57 L275 100 H243Z" fill="#EAC77D"/>
+  <path d="M155 149 V113 M148 121 L155 113 L162 121" stroke="#417A95" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 82 Q320 66 350 72 M342 65 L350 72 L340 77" stroke="#65584A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="362" cy="73" r="4" fill="#D09B42"/>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#65584A">
+    <text x="103" y="21" font-size="10" fill="#C8644F">AI 地标</text>
+    <text x="83" y="197" font-size="13" font-weight="bold">旗帜</text>
+    <text x="83" y="210" font-size="9.5">一次探索的成果</text>
+    <text x="239" y="197" font-size="13" font-weight="bold">船</text>
+    <text x="239" y="210" font-size="9.5">持续探索的能力</text>
+    <text x="155" y="94" font-size="10" fill="#417A95">AI 水位上涨</text>
+    <text x="344" y="27" font-size="13" font-weight="bold">航向</text>
+    <text x="344" y="42" font-size="10">值得去的地方</text>
+  </g>
+</svg>
