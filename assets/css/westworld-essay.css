@@ -21,17 +21,17 @@
   font-size: 21px;
   font-weight: 700;
   line-height: 1.5;
-  color: #252525;
+  color: #078b6c;
   margin: 56px 0 24px;
 }
 .westworld-essay h2:first-of-type { margin-top: 36px; }
 .westworld-essay h2::before {
   content: counter(essay-section, decimal-leading-zero);
   flex-shrink: 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: inherit;
+  font-weight: inherit;
   font-variant-numeric: tabular-nums;
-  color: #078b6c;
+  color: inherit;
 }
 .westworld-essay table {
   width: 100%;
