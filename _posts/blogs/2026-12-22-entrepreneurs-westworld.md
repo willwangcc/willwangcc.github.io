@@ -10,7 +10,7 @@ published: true
 
 *The Entrepreneur’s Westworld*
 
-## 一件怪事
+## 一夜
 
 今年一月，Tailwind 的创始人 Adam Wathan 遇到了一件怪事。
 
@@ -26,7 +26,7 @@ published: true
 
 人们并没有抛弃他的产品。恰恰相反。
 
-## 扫一遍互联网
+## 一遍
 
 昨天和M大厂朋友闲聊，听到一个内幕：有顶尖 AI 团队打算把互联网上的好产品都复刻一遍。
 
@@ -40,7 +40,7 @@ published: true
 
 就在前几天，[一位独立游戏开发者说](https://bsky.app/profile/rozzgames.bsky.social/post/3n4y53fgk6c2d)，他花了五年开发的赛车游戏《SPGP Super Polygon Grand Prix》，有人用 ChatGPT 花了 11 美元、20 分钟，就做出了一个仿制版。
 
-## 一个西部世界
+## 一个世界
 
 我忽然想起了《西部世界》。
 
