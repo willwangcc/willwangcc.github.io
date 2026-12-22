@@ -31,7 +31,7 @@
   font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #777;
+  color: #078b6c;
 }
 .westworld-essay table {
   width: 100%;
@@ -76,10 +76,10 @@
   margin-bottom: 28px;
 }
 .westworld-essay .essay-question {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #252525;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #404040;
   margin-top: 48px;
   margin-bottom: 58px;
 }
@@ -95,5 +95,5 @@
   .westworld-essay th, .westworld-essay td { padding: 10px 6px; }
   .westworld-essay th:first-child { width: 23%; }
   .westworld-essay th:nth-child(2) { width: 33%; }
-  .westworld-essay .essay-question { font-size: 23px; margin-top: 40px; margin-bottom: 48px; }
+  .westworld-essay .essay-question { margin-top: 40px; margin-bottom: 48px; }
 }
