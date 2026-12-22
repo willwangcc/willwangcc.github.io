@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: westworld-essay
 title: 创业者的西部世界
 tags:
 - lifetime
@@ -108,6 +108,7 @@ published: true
 | 最大的危险 | 无能为力 | 无所不能，却一事无成 |
 
 当手段越来越容易获得，目的本身便越来越难以回避。
+{: .essay-insight}
 
 过去，掌握一门别人不会的手艺，便可能有了立身之本。至于自己究竟是谁，想要什么，想过怎样的一生，似乎还可以晚一点再想。
 
@@ -118,14 +119,15 @@ published: true
 智能可以帮助一个人实现越来越多的愿望，却没有任何智能可以替他体验自己的一生。
 
 生命的第一人称体验，是不可外包的。
+{: .essay-insight}
 
 花花世界，愈发迷人。
 
 可人的一生，还是那一生。
 
 你的船是什么？
-
-<br>
+{: .essay-question}
 
 2026.12.22  
 关于 2026 Selection 关键词的回答
+{: .essay-signoff}
