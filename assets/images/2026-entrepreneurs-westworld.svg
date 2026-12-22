@@ -1,30 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" width="800" height="436" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="960" height="520" role="img" aria-labelledby="title desc">
   <title id="title">旗帜、船、水位与航向</title>
-  <desc id="desc">左侧固定的旗帜是一次探索的成果，也可能成为 AI 发现已验证机会的地标；中间浮船代表持续探索的能力；虚线是旧水位，向上箭头表示 AI 提升通用能力的水位；船向右驶向自己选择的目的地。</desc>
-  <rect width="400" height="218" rx="10" fill="#F6F4ED"/>
-  <path d="M0 112 Q20 107 40 112 T80 112 T120 112 T160 112 T200 112 T240 112 T280 112 T320 112 T360 112 T400 112 V176 H0Z" fill="#A6CDD9"/>
-  <path d="M0 112 Q20 107 40 112 T80 112 T120 112 T160 112 T200 112 T240 112 T280 112 T320 112 T360 112 T400 112" stroke="#518FA8" stroke-width="1.3" fill="none"/>
-  <path d="M0 151 H400" stroke="#518FA8" stroke-dasharray="5 4" opacity=".75"/>
-  <path d="M43 176 L65 151 H112 L135 176Z" fill="#AEA08B"/>
-  <circle cx="103" cy="70" r="28" fill="none" stroke="#C8644F" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
-  <circle cx="103" cy="70" r="40" fill="none" stroke="#C8644F" stroke-width="1" stroke-dasharray="3 4" opacity=".32"/>
-  <path d="M83 151 V57" stroke="#65584A" stroke-width="3"/>
-  <path d="M85 57 L130 65 L85 83Z" fill="#C8644F"/>
-  <path d="M194 106 H286 L270 131 H215Z" fill="#65584A"/>
-  <path d="M239 106 V43" stroke="#65584A" stroke-width="2.5"/>
-  <path d="M235 46 L198 100 H235Z" fill="#D9A94F"/>
-  <path d="M243 57 L275 100 H243Z" fill="#EAC77D"/>
-  <path d="M155 149 V113 M148 121 L155 113 L162 121" stroke="#417A95" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M286 82 Q320 66 350 72 M342 65 L350 72 L340 77" stroke="#65584A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="362" cy="73" r="4" fill="#D09B42"/>
+  <desc id="desc">几面旗帜立在不同高度的岛屿上，曾经露出水面的旗帜随 AI 水位上涨而被淹没，最高的旗帜也可能成为 AI 地标。虚线代表旧水位，旧水位上的船以虚影呈现，实线船随水位升高；船是什么，留作开放问题。</desc>
+  <rect width="480" height="260" rx="12" fill="#F6F4ED"/>
+  <!-- Fixed islands and flags, seen through the rising water. -->
+  <g fill="#AEA08B" stroke="#8D816E" stroke-width=".6">
+    <path d="M7 205 L22 180 H51 L65 205Z"/>
+    <path d="M52 205 L66 176 H94 L110 205Z"/>
+    <path d="M95 205 L107 170 H134 L153 205Z"/>
+    <path d="M140 205 L153 176 H185 L201 205Z"/>
+  </g>
+  <g stroke="#65584A" stroke-width="2.3">
+    <path d="M31 180 V151"/><path d="M78 176 V132"/><path d="M118 170 V103"/><path d="M165 176 V46"/>
+  </g>
+  <g fill="#C8644F">
+    <path d="M32 151 L52 157 L32 163Z"/>
+    <path d="M79 132 L103 139 L79 147Z"/>
+    <path d="M119 103 L147 112 L119 124Z"/>
+    <path d="M166 46 L200 56 L166 70Z"/>
+  </g>
+  <g fill="none" stroke="#C8644F" stroke-dasharray="3 4">
+    <circle cx="182" cy="58" r="25" stroke-width="1" opacity=".65"/>
+    <circle cx="182" cy="58" r="38" stroke-width="1" opacity=".3"/>
+  </g>
+  <!-- Current water partially occludes the older landmarks. -->
+  <path d="M0 121 Q20 116 40 121 T80 121 T120 121 T160 121 T200 121 T240 121 T280 121 T320 121 T360 121 T400 121 T440 121 T480 121 V205 H0Z" fill="#A6CDD9" fill-opacity=".74"/>
+  <path d="M0 121 Q20 116 40 121 T80 121 T120 121 T160 121 T200 121 T240 121 T280 121 T320 121 T360 121 T400 121 T440 121 T480 121" stroke="#518FA8" stroke-width="1.5" fill="none"/>
+  <path d="M0 178 H480" stroke="#518FA8" stroke-width="1.2" stroke-dasharray="5 4" opacity=".8"/>
+  <!-- Ghost of the same boat on the previous waterline. -->
+  <g transform="translate(0 57)" stroke="#417A95" stroke-width="1.3" stroke-dasharray="4 3" fill="none" opacity=".55">
+    <path d="M253 116 H357 L339 143 H275Z"/>
+    <path d="M305 116 V47 M301 50 L258 109 H301Z M309 63 L349 109 H309Z"/>
+  </g>
+  <!-- Floating ship on the present waterline. -->
+  <path d="M253 116 H357 L339 143 H275Z" fill="#65584A"/>
+  <path d="M305 116 V47" stroke="#65584A" stroke-width="2.8"/>
+  <path d="M301 50 L258 109 H301Z" fill="#D9A94F"/>
+  <path d="M309 63 L349 109 H309Z" fill="#EAC77D"/>
+  <path d="M218 176 V123 M211 131 L218 123 L225 131" stroke="#417A95" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M358 92 Q395 72 441 78 M433 71 L441 78 L431 84" stroke="#65584A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="453" cy="79" r="4" fill="#D09B42"/>
   <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#65584A">
-    <text x="103" y="21" font-size="10" fill="#C8644F">AI 地标</text>
-    <text x="83" y="197" font-size="13" font-weight="bold">旗帜</text>
-    <text x="83" y="210" font-size="9.5">一次探索的成果</text>
-    <text x="239" y="197" font-size="13" font-weight="bold">船</text>
-    <text x="239" y="210" font-size="9.5">持续探索的能力</text>
-    <text x="155" y="94" font-size="10" fill="#417A95">AI 水位上涨</text>
-    <text x="344" y="27" font-size="13" font-weight="bold">航向</text>
-    <text x="344" y="42" font-size="10">值得去的地方</text>
+    <text x="182" y="15" font-size="11" fill="#C8644F">AI 地标</text>
+    <text x="218" y="113" font-size="10" fill="#417A95">AI 水位上涨</text>
+    <text x="25" y="174" font-size="9" text-anchor="start" fill="#417A95">旧水位</text>
+    <text x="106" y="228" font-size="14" font-weight="bold">旗帜</text>
+    <text x="106" y="245" font-size="10.5">一次探索的成果</text>
+    <text x="305" y="228" font-size="14" font-weight="bold">船</text>
+    <text x="305" y="246" font-size="13">？</text>
+    <text x="421" y="31" font-size="14" font-weight="bold">航向</text>
+    <text x="421" y="47" font-size="10">值得去的地方</text>
   </g>
 </svg>
